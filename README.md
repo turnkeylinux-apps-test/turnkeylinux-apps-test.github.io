@@ -12,7 +12,7 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
 - [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle53-beta](#moodle53-beta), [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
-- [TurnKey Linux 19.0](#turnkey-linux-190): [moodle53-beta](#moodle53-beta-1), [moodle405up-beta](#moodle405up-beta-1)
+- [TurnKey Linux 19.0](#turnkey-linux-190): ~~[moodle53-beta](#moodle53-beta-1)~~, ~~[moodle405up-beta](#moodle405up-beta-1)~~
 - [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea), [mattermost](#mattermost), [gitlab](#gitlab)
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
 - [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
@@ -82,52 +82,48 @@ tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived 
 
 ## TurnKey Linux 19.0
 
-### moodle53-beta
+### ~~moodle53-beta~~
 
-- **Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).
-- **Version:** Moodle 5.3 (Build: 20261005), from branch MOODLE_503_STABLE
-- **Test ISO:** [v53-beta](https://github.com/turnkeylinux-apps-test/turnkey-moodle/releases/tag/v53-beta) (ISO and LXC template)
-- **Pull request:** -
-- **Command:** -
-- **Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
-- **Date:** 12 Oct 2026
+- ~~**Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).~~
+- ~~**Version:** Moodle 5.3 (Build: 20261005), from branch MOODLE_503_STABLE~~
+- ~~**Test ISO:** [v53-beta](https://github.com/turnkeylinux-apps-test/turnkey-moodle/releases/tag/v53-beta) (ISO and LXC template)~~
+- ~~**Pull request:** -~~
+- ~~**Command:** -~~
+- ~~**Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.~~
+- ~~**Date:** 12 Oct 2026~~
 
 <details markdown="1">
-<summary>Message shown after login: missing locales</summary>
+<summary><del>Message shown after login: missing locales</del></summary>
 
-```
-Your server does not seem to fully support the following languages:
+<pre><del>Your server does not seem to fully support the following languages:
 
     English (en)
     Français (fr)
     Italiano (it)
 
-Instead, the global locale (en_AU.UTF-8) will be used to format certain strings such as dates or numbers.
-```
+Instead, the global locale (en_AU.UTF-8) will be used to format certain strings such as dates or numbers.</del></pre>
 
 </details>
 
-### moodle405up-beta
+### ~~moodle405up-beta~~
 
-- **Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).
-- **Version:** Moodle 4.0.5 from tag, upgradable
-- **Pull request:** -
-- **Command:** -
-- **Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
-- **Date:** 10 Nov 2026
+- ~~**Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).~~
+- ~~**Version:** Moodle 4.0.5 from tag, upgradable~~
+- ~~**Pull request:** -~~
+- ~~**Command:** -~~
+- ~~**Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.~~
+- ~~**Date:** 10 Nov 2026~~
 
 <details markdown="1">
-<summary>Message shown after login: missing locales</summary>
+<summary><del>Message shown after login: missing locales</del></summary>
 
-```
-Your server does not seem to fully support the following languages:
+<pre><del>Your server does not seem to fully support the following languages:
 
     English (en)
     Français (fr)
     Italiano (it)
 
-Instead, the global locale (en_AU.UTF-8) will be used to format certain strings such as dates or numbers.
-```
+Instead, the global locale (en_AU.UTF-8) will be used to format certain strings such as dates or numbers.</del></pre>
 
 </details>
 
