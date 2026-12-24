@@ -1,5 +1,5 @@
 #!/bin/bash
-# tkl-build-clean by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.0 - 2026-11-10 18-30-53
+# tkl-build-clean by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.1 - 2026-12-24 13-29-13
 #
 # Elenca e cancella tutte le build presenti su TKLDev (ISO, template LXC, resti
 # di build fallite, cartelle build/ dei prodotti) per liberare spazio senza
@@ -85,12 +85,30 @@ else
     echo "L'archivio $ARCHIVE_DIR NON è incluso (-k)."
 fi
 
-# mount rimasti sotto i percorsi da cancellare (rm -rf li attraverserebbe)
-busy=$(awk '{print $2}' /proc/mounts | while read -r m; do
-    for t in "${T[@]}"; do
-        case $m in "$t"|"$t"/*) echo "$m";; esac
+# mount rimasti sotto i percorsi da cancellare (rm -rf li attraverserebbe),
+# dal più recente al più vecchio
+mounts() {
+    awk '{print $2}' /proc/mounts | tac | while read -r m; do
+        for t in "${T[@]}"; do
+            case $m in "$t"|"$t"/*) echo "$m";; esac
+        done
     done
-done)
+}
+# dopo ogni build make lascia montati i "deck" build/root.*: si chiudono con
+# "deck -D", come fa "make clean", dopo la conferma; gli altri mount fermano
+decks=(); busy=""
+while read -r m; do
+    [ -n "$m" ] || continue
+    case $m in
+        "$PRODUCTS_DIR"/*/build/root.*/*) busy+="$m"$'\n';;
+        "$PRODUCTS_DIR"/*/build/root.*) decks+=("$m");;
+        *) busy+="$m"$'\n';;
+    esac
+done < <(mounts)
+if [ "${#decks[@]}" -gt 0 ]; then
+    echo "Montati dall'ultima build, verranno chiusi (deck -D):"
+    printf '%s\n' "${decks[@]}"
+fi
 if [ -n "$busy" ]; then
     echo
     echo "ATTENZIONE: ci sono mount attivi sotto i percorsi da cancellare:"
@@ -100,11 +118,22 @@ fi
 
 [ "$list_only" -eq 1 ] && exit 0
 
+# mai durante una build: i suoi file verrebbero cancellati sotto di lei
+if pgrep -x 'tkl-build-lxc|bt-container|make' >/dev/null; then
+    fatal "c'è una build in corso: attendi che finisca"
+fi
+
 if [ "$assume_yes" -eq 0 ]; then
     echo
     read -r -p 'Cancellare tutto quanto elencato? Scrivere "si" per confermare: ' ans
     [ "$ans" = "si" ] || { echo "Annullato."; exit 1; }
 fi
+
+for d in "${decks[@]}"; do
+    echo "Chiudo $d"
+    deck -D "$d" || fatal "deck -D $d non riuscito: niente è stato cancellato"
+done
+[ -z "$(mounts)" ] || fatal "ci sono ancora mount attivi: $(mounts | tr '\n' ' ')"
 
 rc=0
 for t in "${T[@]}"; do

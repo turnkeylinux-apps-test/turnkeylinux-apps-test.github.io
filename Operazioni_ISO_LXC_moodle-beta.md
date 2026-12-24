@@ -357,8 +357,9 @@ Opzioni: `-y` non chiede conferma, `-k` conserva l'archivio `mybuilds`, `-h` aiu
 variabili `PRODUCTS_DIR`, `ARCHIVE_DIR`, `ISOS_DIR`, `CONTAINER_DIR`.
 
 Per impostazione predefinita cancella anche l'archivio `mybuilds`: se contiene ISO o template che ti servono,
-spostali prima altrove (vedi 5) oppure usa `-k`. Lo script si rifiuta di cancellare se trova mount attivi sotto i
-percorsi da pulire (`umount` prima). Non tocca mai `bootstraps`, `common`, `cdroots`, `/turnkey/buildtasks`, i
+spostali prima altrove (vedi 5) oppure usa `-k`. Dopo ogni build `make` lascia montato
+`build/root.sandbox`: lo script lo chiude da solo (`deck -D`). Si rifiuta invece di cancellare se trova altri mount
+attivi sotto i percorsi da pulire (prima `umount`) o se c'è una build in corso. Non tocca mai `bootstraps`, `common`, `cdroots`, `/turnkey/buildtasks`, i
 repository clonati e il loro codice (vedi 6.4). Dopo la pulizia la build successiva riparte da zero (`make` rifà tutto).
 
 ### 6.7 KeyError: 'TERM' all'inizio di make
