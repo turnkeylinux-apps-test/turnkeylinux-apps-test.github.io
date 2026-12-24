@@ -1,25 +1,28 @@
 # From buildcode to LXC template — Moodle beta appliances
 
-Version 1.7 — 2026-11-10 18:17 (Europe/Rome). Environment: TKLDev 19 (Debian 13 Trixie).
+Version 2.0 — 2026-12-24 13:26 (Europe/Rome). Environment: TKLDev 19.1.1 (Debian 13 Trixie).
 
-🇬🇧 English translation of the Italian guide [Operazioni_ISO_LXC_moodle-beta.md](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/recheck-26.06/Operazioni_ISO_LXC_moodle-beta.md) 🇮🇹
+🇬🇧 English translation of the Italian guide [Operazioni_ISO_LXC_moodle-beta.md](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operazioni_ISO_LXC_moodle-beta.md) 🇮🇹
 
 ## Appliances
 
 The buildcode lives in the repository `https://github.com/turnkeylinux-apps-test/turnkey-moodle.git`,
 one branch per appliance:
 
-| Branch / name      | Moodle                       | ISO name                                 | LXC template                                      |
-|--------------------|------------------------------|------------------------------------------|---------------------------------------------------|
-| `moodle53-beta`    | 5.3 branch (MOODLE_503_STABLE) | `turnkey-moodle53-beta-19.0-trixie-amd64`    | `debian-13-turnkey-moodle53-beta_19.0-1_amd64.tar.gz`    |
-| `moodle45up-beta`  | 4.5 branch (MOODLE_405_STABLE) | `turnkey-moodle45up-beta-19.0-trixie-amd64`  | `debian-13-turnkey-moodle45up-beta_19.0-1_amd64.tar.gz`  |
-| `moodle42up-beta`  | 4.2 branch (MOODLE_402_STABLE) | `turnkey-moodle42up-beta-19.0-trixie-amd64`  | `debian-13-turnkey-moodle42up-beta_19.0-1_amd64.tar.gz`  |
-| `moodle41up-beta`  | 4.1 branch (MOODLE_401_STABLE) | `turnkey-moodle41up-beta-19.0-trixie-amd64`  | `debian-13-turnkey-moodle41up-beta_19.0-1_amd64.tar.gz`  |
-| `moodle405up-beta` | 4.0.5 (tag v4.0.5)           | `turnkey-moodle405up-beta-19.0-trixie-amd64` | `debian-13-turnkey-moodle405up-beta_19.0-1_amd64.tar.gz` |
+| Branch / name | Moodle (release tag) | PHP | ISO name | LXC template |
+|---|---|---|---|---|
+| `moodle53-beta` | latest 5.3.x | 8.4 (Debian) | `turnkey-moodle53-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle53-beta_19.1.1-1_amd64.tar.gz` |
+| `moodle45-beta` | latest 4.5.x (LTS) | 8.2 | `turnkey-moodle45-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle45-beta_19.1.1-1_amd64.tar.gz` |
+| `moodle41-beta` | latest 4.1.x (LTS) | 8.1 | `turnkey-moodle41-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle41-beta_19.1.1-1_amd64.tar.gz` |
+| `moodle405-beta` | 4.0.5 | 7.4 | `turnkey-moodle405-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle405-beta_19.1.1-1_amd64.tar.gz` |
+| `moodle405up-beta` | 4.0.5, upgradable in place up to 5.3 | 7.4 | `turnkey-moodle405up-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle405up-beta_19.1.1-1_amd64.tar.gz` |
 
-The name comes from the first line of the branch's `changelog` (`turnkey-<name>-19.0`) and must match
+The name comes from the first line of the branch's `changelog` (`turnkey-<name>-19.1.1`) and must match
 the branch name. buildtasks only accepts lowercase letters, digits and hyphens: no uppercase,
 underscores or dots.
+
+The old branches `moodle45up-beta`, `moodle42up-beta` and `moodle41up-beta` are still at 19.0 and use
+`git://git.moodle.org` (see 6.3): do not use them with this guide.
 
 All commands in this guide are on a single line and must be run as root on TKLDev.
 
@@ -28,46 +31,55 @@ All commands in this guide are on a single line and must be run as root on TKLDe
 The scripts are downloaded in raw form from a base address set in the `RAW` variable
 (for now the `main` branch of the repository
 `https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io.git`, in the root,
-with the names `tkl-build-lxc` and `tkl-build-lxc-setup`). To use a different repository, branch or
+with the names `tkl-build-lxc`, `tkl-build-lxc-setup` and `tkl-build-clean`). To use a different repository, branch or
 folder, just change `RAW` at the start of the line.
 
 With `wget`:
 
 ```bash
-RAW=https://raw.githubusercontent.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/main; for s in tkl-build-lxc tkl-build-lxc-setup; do wget -q -O "/tmp/$s" "$RAW/$s" && head -1 "/tmp/$s" | grep -q '^#!/bin/bash' && install -m 755 "/tmp/$s" "/usr/local/bin/$s" && sed -n 2p "/usr/local/bin/$s" || echo "ERRORE: $s non scaricato da $RAW/$s"; rm -f "/tmp/$s"; done
+RAW=https://raw.githubusercontent.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/main; for s in tkl-build-lxc tkl-build-lxc-setup tkl-build-clean; do wget -q -O "/tmp/$s" "$RAW/$s" && head -1 "/tmp/$s" | grep -q '^#!/bin/bash' && install -m 755 "/tmp/$s" "/usr/local/bin/$s" && sed -n 2p "/usr/local/bin/$s" || echo "ERRORE: $s non scaricato da $RAW/$s"; rm -f "/tmp/$s"; done
 ```
 
 With `curl`:
 
 ```bash
-RAW=https://raw.githubusercontent.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/main; for s in tkl-build-lxc tkl-build-lxc-setup; do curl -fsSL -o "/tmp/$s" "$RAW/$s" && head -1 "/tmp/$s" | grep -q '^#!/bin/bash' && install -m 755 "/tmp/$s" "/usr/local/bin/$s" && sed -n 2p "/usr/local/bin/$s" || echo "ERRORE: $s non scaricato da $RAW/$s"; rm -f "/tmp/$s"; done
+RAW=https://raw.githubusercontent.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/main; for s in tkl-build-lxc tkl-build-lxc-setup tkl-build-clean; do curl -fsSL -o "/tmp/$s" "$RAW/$s" && head -1 "/tmp/$s" | grep -q '^#!/bin/bash' && install -m 755 "/tmp/$s" "/usr/local/bin/$s" && sed -n 2p "/usr/local/bin/$s" || echo "ERRORE: $s non scaricato da $RAW/$s"; rm -f "/tmp/$s"; done
 ```
 
 Each script is installed only if the download succeeded and the file really is a bash script
 (no error pages in place of the script). For each one, the line with name and release is shown,
-for example `# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.0 - …`.
+for example `# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.1 - …`.
 To update the scripts, just run the same command again.
 
-Alternatively, from files downloaded from the chat, from the folder where they are:
+Alternatively, if the files are already on the machine, from the folder where they are:
 
 ```bash
-install -m 755 tkl-build-lxc_v1.0_20261010-2018 /usr/local/bin/tkl-build-lxc && install -m 755 tkl-build-lxc-setup_v1.0_20261010-2018 /usr/local/bin/tkl-build-lxc-setup
+install -m 755 tkl-build-lxc tkl-build-lxc-setup tkl-build-clean /usr/local/bin/
 ```
 
 | Script                | What it does                                                                              |
 |-----------------------|-------------------------------------------------------------------------------------------|
 | `tkl-build-lxc-setup` | one-time buildtasks steps; only does the missing ones                                     |
 | `tkl-build-lxc`       | from a repository branch to the archived ISO and LXC template; stops at the first error   |
+| `tkl-build-clean`     | lists and deletes all existing builds (ISOs, templates, leftovers, `build/` folders) to free space (see 6.6) |
 
 The two scripts do not call each other: `tkl-build-lxc` checks that the setup has been done and,
-if not, stops and asks you to run `tkl-build-lxc-setup`.
+if not, stops and asks you to run `tkl-build-lxc-setup`. `tkl-build-clean` is independent of the other two.
 
 ## 2. One-time setup
 
-It creates buildtasks' `config` (from `config.example`), the `/mnt/isos` and `/mnt/builds` folders, and fixes
-`generate-signature`: in the 18.x and 19.x branches of buildtasks it only accepts `turnkey*.iso` and
-`bootstrap-*.tar.gz` names, so `bt-container` would end with
-`FATAL [generate-signature]: Unexpected filename` on the container's `.tar.gz`.
+It checks the following, and only adds what is missing:
+
+- buildtasks' `config` (from `config.example`);
+- the `/mnt/isos` and `/mnt/builds` folders;
+- `generate-signature`: in older buildtasks (TKLDev 18.x and 19.0) it only accepts `turnkey*.iso` and
+  `bootstrap-*.tar.gz` names, so `bt-container` would end with
+  `FATAL [generate-signature]: Unexpected filename` on the container's `.tar.gz`;
+- the GPG key of the TurnKey images, taken from `/turnkey/fab/common/keys` (see 6.5).
+
+On a newly installed TKLDev 19.1.1 everything is already in place, including `generate-signature`, which now
+accepts the templates: the script confirms it and changes nothing. Scripts from Release 1.1 on are required:
+1.0 does not recognize the new buildtasks and changes them for no reason.
 
 ```bash
 tkl-build-lxc-setup
@@ -79,8 +91,8 @@ Check only, without changing anything (exit 1 if something is missing):
 tkl-build-lxc-setup -c
 ```
 
-The fix is a local modification to the buildtasks repository. To update buildtasks, revert it,
-update and reapply it:
+Where needed, the fix is a local modification to the buildtasks repository. To update buildtasks (the
+command also works if the fix is not there), revert it, update and run the setup again:
 
 ```bash
 git -C /turnkey/buildtasks checkout bin/generate-signature && git -C /turnkey/buildtasks pull && tkl-build-lxc-setup
@@ -93,7 +105,7 @@ tkl-build-lxc turnkey-moodle moodle53-beta
 ```
 
 First parameter: the repository (`turnkey-moodle`). Second: the branch (`moodle53-beta`,
-`moodle45up-beta`, `moodle42up-beta`, `moodle41up-beta`, `moodle405up-beta`).
+`moodle45-beta`, `moodle41-beta`, `moodle405-beta`, `moodle405up-beta`).
 
 The script runs 8 steps and stops at the first error, reporting step, line and command:
 
@@ -118,8 +130,16 @@ tkl-build-lxc -n turnkey-moodle moodle53-beta
 All five in sequence (if one fails it moves on to the next and lists the failed ones at the end):
 
 ```bash
-F=""; for B in moodle53-beta moodle45up-beta moodle42up-beta moodle41up-beta moodle405up-beta; do tkl-build-lxc turnkey-moodle "$B" || F="$F $B"; done; echo "Fallite:${F:- nessuna}"; ls -lh /turnkey/fab/products/mybuilds/
+F=""; for B in moodle53-beta moodle45-beta moodle41-beta moodle405-beta moodle405up-beta; do tkl-build-lxc turnkey-moodle "$B" || F="$F $B"; done; echo "Fallite:${F:- nessuna}"; ls -lh /turnkey/fab/products/mybuilds/
 ```
+
+For a build that goes on even if the SSH connection drops, run it as a service (here `moodle53-beta`):
+
+```bash
+systemd-run --unit=tkl-build --setenv=FAB_PATH=/turnkey/fab --setenv=FAB_HTTP_PROXY=http://127.0.0.1:3128 --setenv=FAB_HTTPS_PROXY=http://127.0.0.1:3128 /usr/local/bin/tkl-build-lxc turnkey-moodle moodle53-beta; journalctl -f -u tkl-build
+```
+
+`Ctrl+C` only closes the log, not the build. One build at a time: they use the same `build/` folder.
 
 Paths and repository can be changed with environment variables (`GIT_BASE_URL`, `PRODUCTS_DIR`,
 `ARCHIVE_DIR`, `BT`), for example:
@@ -131,10 +151,10 @@ GIT_BASE_URL=https://github.com/UncleDan ARCHIVE_DIR=/root/archivio tkl-build-lx
 Result in `/turnkey/fab/products/mybuilds`, for example:
 
 ```text
-turnkey-moodle53-beta-19.0-trixie-amd64_2026-10-10_16-50UTC.iso
-turnkey-moodle53-beta-19.0-trixie-amd64_2026-10-10_16-50UTC.iso.hash
-debian-13-turnkey-moodle53-beta_19.0-1_amd64_2026-10-10_16-50UTC.tar.gz
-debian-13-turnkey-moodle53-beta_19.0-1_amd64_2026-10-10_16-50UTC.tar.gz.hash
+turnkey-moodle53-beta-19.1.1-trixie-amd64_2026-12-24_11-08UTC.iso
+turnkey-moodle53-beta-19.1.1-trixie-amd64_2026-12-24_11-08UTC.iso.hash
+debian-13-turnkey-moodle53-beta_19.1.1-1_amd64_2026-12-24_11-08UTC.tar.gz
+debian-13-turnkey-moodle53-beta_19.1.1-1_amd64_2026-12-24_11-08UTC.tar.gz.hash
 ```
 
 The same timestamp on ISO and template means they come from the same build.
@@ -150,7 +170,7 @@ The same timestamp on ISO and template means they come from the same build.
 Copy the `.tar.gz` to `/var/lib/vz/template/cache/` on the Proxmox node (replace `<proxmox>`):
 
 ```bash
-scp /turnkey/fab/products/mybuilds/debian-13-turnkey-moodle53-beta_19.0-1_amd64_*.tar.gz root@<proxmox>:/var/lib/vz/template/cache/
+scp /turnkey/fab/products/mybuilds/debian-13-turnkey-moodle53-beta_19.1.1-1_amd64_*.tar.gz root@<proxmox>:/var/lib/vz/template/cache/
 ```
 
 Alternatively from the web interface: `local` storage → **CT Templates** → **Upload**.
@@ -196,6 +216,8 @@ and only `iso-release`, `bt-container` and archiving are repeated (replace the b
 ```bash
 tkl-build-lxc -n turnkey-moodle moodle405up-beta
 ```
+
+To free everything in one go, after listing what will be deleted, see 6.6 (`tkl-build-clean`).
 
 To avoid filling the disk again:
 
@@ -243,7 +265,7 @@ fatal: remote error: git.moodle.org is retiring anonymous git:// access to moodl
 ```
 
 In the branch's `conf.d/main` the clone must be done from `https://github.com/moodle/moodle.git` instead of
-`git://git.moodle.org/moodle.git` (already fixed in `moodle53-beta` and `moodle405up-beta`).
+`git://git.moodle.org/moodle.git` (already fixed in all the 19.1.1 branches of the initial table).
 To see which branches of the repository still use `git://`:
 
 ```bash
@@ -257,6 +279,101 @@ they are needed by every build. The same goes for `/turnkey/buildtasks` and for 
 The folders that grow and can be emptied are `/turnkey/fab/products/mybuilds` (after moving its
 contents elsewhere), `/mnt/isos` and the leftovers in `/mnt/builds/container` (see 6.1).
 
+### 6.5 GPG key cannot be downloaded (signature-verify)
+
+Symptom, during `bt-container` (step 6):
+
+```text
+FATAL [signature-verify]: failed to download GPG key DEE90D9970AE35D55B7C6C2DC6D254B76A9D9430.
+FATAL [iso-verify]: turnkey-moodle405up-beta-19.0-trixie-amd64.iso.hash verification failed
+FATAL [tkl-build-lxc]: step "6/8 build LXC template (bt-container)" failed ...
+```
+
+`bt-container` calls `iso-verify`, which calls `signature-verify`: this requires the `BT_GPGKEY` key (set in
+buildtasks' `config`) to be in root's keyring. If it is missing, it downloads it from `keyserver.ubuntu.com` and, as
+an alternative, from `www.turnkeylinux.org`; if both fail it stops. A missing signature on the hash of a local
+build is not a problem (just a warning): the blocker is the key download.
+
+Note: when it fails, `iso-verify` renames the ISO to `.iso.corrupt` and deletes its `.hash`. The ISO is not
+actually corrupt, but the `.corrupt` file takes up space and must be removed before resuming.
+
+Check which key is configured and whether it matches the one in TKLDev's files (fingerprint):
+
+```bash
+grep -rn BT_GPGKEY /turnkey/buildtasks/config/; gpg --show-keys --with-fingerprint /turnkey/fab/common/keys/tkl-trixie-images.asc
+```
+
+If the fingerprint matches, import the key without network access and verify:
+
+```bash
+gpg --import /turnkey/fab/common/keys/tkl-trixie-images.asc && gpg --list-keys DEE90D9970AE35D55B7C6C2DC6D254B76A9D9430
+```
+
+If it does not match, try the keyserver by hand to see the real error (replace the key with the one read from `config`):
+
+```bash
+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys DEE90D9970AE35D55B7C6C2DC6D254B76A9D9430
+```
+
+If it fails, check TKLDev's network and restart dirmngr:
+
+```bash
+curl -sI https://keyserver.ubuntu.com | head -1; gpgconf --kill dirmngr
+```
+
+Then remove the `.corrupt` file and resume without redoing `make` (replace the branch):
+
+```bash
+rm -f /mnt/isos/*.corrupt; tkl-build-lxc -n turnkey-moodle moodle405up-beta
+```
+
+From Release 1.1 on, `tkl-build-lxc-setup` imports this key by itself if it is missing. On TKLDev 19.1.1 it is already there.
+
+### 6.6 Cleaning all builds with tkl-build-clean
+
+To free space without restoring the virtual machine, `tkl-build-clean` lists all existing builds with their
+sizes and then deletes them, after confirmation:
+
+| What                                              | Default path                          |
+|---------------------------------------------------|---------------------------------------|
+| ISOs, `.hash`, `.corrupt`                         | `/mnt/isos/*`                         |
+| templates, `.rootfs`, `.cdroot`, bt-container leftovers | `/mnt/builds/container/*`       |
+| `make` output                                     | `/turnkey/fab/products/*/build`       |
+| archive of ISOs and templates with timestamp      | `/turnkey/fab/products/mybuilds/*`    |
+
+List only, without deleting anything:
+
+```bash
+tkl-build-clean -l
+```
+
+List and delete with confirmation (you must type `si`, Italian for "yes"):
+
+```bash
+tkl-build-clean
+```
+
+Options: `-y` skips the confirmation, `-k` keeps the `mybuilds` archive, `-h` help. Paths can be changed with the
+`PRODUCTS_DIR`, `ARCHIVE_DIR`, `ISOS_DIR`, `CONTAINER_DIR` variables.
+
+By default it also deletes the `mybuilds` archive: if it contains ISOs or templates you still need, move them
+elsewhere first (see 5) or use `-k`. After each build `make` leaves
+`build/root.sandbox` mounted: the script closes it by itself (`deck -D`). It refuses to delete if it finds other
+active mounts under the paths to clean (`umount` first) or if a build is running. It never touches `bootstraps`, `common`, `cdroots`, `/turnkey/buildtasks`, the cloned
+repositories and their code (see 6.4). After cleaning, the next build starts from scratch (`make` redoes everything).
+
+### 6.7 KeyError: 'TERM' at the start of make
+
+Symptom, at step 4, when the build is started by a service, by cron or by `ssh host command`:
+
+```text
+KeyError: 'TERM'
+make: *** [/usr/share/fab/product.mk:574: build/stamps/bootstrap] Error 1
+```
+
+`fab-chroot` requires the `TERM` variable, which does not exist without a terminal. From Release 1.1 on,
+`tkl-build-lxc` sets it by itself; with the manual procedure run `export TERM=linux` before `make`.
+
 ## Appendix: manual procedure (without scripts)
 
 The same steps by hand, one command per line.
@@ -268,8 +385,10 @@ The same steps by hand, one command per line.
 ```
 
 ```bash
-F=/turnkey/buildtasks/bin/generate-signature; grep -q 'debian-\*-turnkey-\*.tar.gz' $F || sed -i '/^elif \[\[ "\$filename" == "turnkey"\*"\.iso" \]\]; then$/i elif [[ "$filename" == debian-*-turnkey-*.tar.gz ]]; then\n    BRANCH="$(get_tkl_ver_no "$CODENAME")"' $F; git -C /turnkey/buildtasks diff --stat
+F=/turnkey/buildtasks/bin/generate-signature; grep -Eq '^elif .*\$filename.*debian-.*-turnkey-.*tar' $F || sed -i '/^elif \[\[ "\$filename" == "turnkey"\*"\.iso" \]\]; then$/i elif [[ "$filename" == debian-*-turnkey-*.tar.gz ]]; then\n    BRANCH="$(get_tkl_ver_no "$CODENAME")"' $F; git -C /turnkey/buildtasks diff --stat
 ```
+
+(on TKLDev 19.1.1 the second command changes nothing)
 
 ### A.2 Repository and branch
 

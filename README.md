@@ -6,7 +6,7 @@ Personal test results for [TurnKey Linux](https://www.turnkeylinux.org) applianc
 
 I am very honored to have been added to the GitHub organizations [turnkeylinux](https://github.com/turnkeylinux) and [Keel-Linux](https://github.com/Keel-Linux). That said, I want to be upfront about my role: what I do (and have mostly always done) is essentially **testing**, plus a few **small personal developments**. This repository is where I keep track of that work.
 
-I recently **vibe coded** a script that generates **LXC container templates** as well as ISOs: `tkl-build-lxc`, with its companion `tkl-build-lxc-setup`. It goes from a branch of an appliance repository to an archived ISO and LXC template, with hashes. It is a test tool written with AI help: use it, and read it, accordingly.
+I recently **vibe coded** a script that generates **LXC container templates** as well as ISOs: `tkl-build-lxc`, with its companions `tkl-build-lxc-setup` and `tkl-build-clean`. It goes from a branch of an appliance repository to an archived ISO and LXC template, with hashes. It is a test tool written with AI help: use it, and read it, accordingly.
 
 ## Contents
 
@@ -21,7 +21,7 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 
 ## Build guide: ISO and LXC templates
 
-Step-by-step guide to build an appliance ISO and convert it to a Proxmox-ready LXC template, using `tkl-build-lxc` on TKLDev 19:
+Step-by-step guide to build an appliance ISO and convert it to a Proxmox-ready LXC template, using `tkl-build-lxc` on TKLDev 19.1.1:
 
 - [Italiano](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operazioni_ISO_LXC_moodle-beta.md)
 - [English](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operations_ISO_LXC_moodle-beta.md)
@@ -31,13 +31,14 @@ Quick start (as root on TKLDev, see the guide for details):
 ```
 tkl-build-lxc-setup                              # one-time setup of buildtasks
 tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived with hashes
+tkl-build-clean -l                               # list the builds on disk (without -l: delete them, after confirmation)
 ```
 
 ## TurnKey Linux 19.1.1
 
 ### moodle53-beta
 
-- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Full build on TKLDev still to be done.
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Full build on TKLDev 19.1.1 OK (ISO and LXC template). First boot of the built images still to be tested.
 - **Version:** Moodle 5.3.2, from the latest 5.3.x release tag
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle53-beta`
@@ -46,7 +47,7 @@ tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived 
 
 ### moodle45-beta
 
-- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.5.17 to 5.3.2 OK. Full build on TKLDev still to be done.
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.5.17 to 5.3.2 OK. Full build on TKLDev 19.1.1 OK (ISO and LXC template). First boot of the built images still to be tested.
 - **Version:** Moodle 4.5.17 (LTS), PHP 8.2
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle45-beta`
@@ -55,7 +56,7 @@ tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived 
 
 ### moodle41-beta
 
-- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.1.22 to 4.5.17 OK. Full build on TKLDev still to be done.
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.1.22 to 4.5.17 OK. Full build on TKLDev 19.1.1 OK (ISO and LXC template). First boot of the built images still to be tested.
 - **Version:** Moodle 4.1.22 (LTS), PHP 8.1
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle41-beta`
@@ -64,7 +65,7 @@ tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived 
 
 ### moodle405-beta
 
-- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.0.5 to 4.1.22 OK. Full build on TKLDev still to be done.
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.0.5 to 4.1.22 OK. Full build on TKLDev 19.1.1 OK (ISO and LXC template). First boot of the built images still to be tested.
 - **Version:** Moodle 4.0.5, PHP 7.4
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle405-beta`
@@ -73,7 +74,7 @@ tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived 
 
 ### moodle405up-beta
 
-- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Whole upgrade path of a test site from Moodle 4.0.5 to 5.3.2 OK, rollback of the first step included. Full build on TKLDev still to be done.
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Whole upgrade path of a test site from Moodle 4.0.5 to 5.3.2 OK, rollback of the first step included. Full build on TKLDev 19.1.1 OK (ISO and LXC template). First boot of the built images still to be tested.
 - **Version:** Moodle 4.0.5, PHP 7.4, upgradable in place to Moodle 5.3 on Debian PHP 8.4
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
