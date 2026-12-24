@@ -1,5 +1,5 @@
 #!/bin/bash
-# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.0 - 2026-10-10 20-18-02
+# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.1 - 2026-12-24 13-26-31
 #
 # Build a TurnKey appliance from a Git branch of its buildcode and turn it
 # into a Proxmox LXC template, stopping at the first error:
@@ -63,6 +63,8 @@ branch=$2
 PRODUCTS_DIR=${PRODUCTS_DIR:-/turnkey/fab/products}
 ARCHIVE_DIR=${ARCHIVE_DIR:-$PRODUCTS_DIR/mybuilds}
 BT=${BT:-/turnkey/buildtasks}
+# fab-chroot needs TERM, which is not set under systemd, cron or "ssh host cmd"
+export TERM=${TERM:-linux}
 GIT_BASE_URL=${GIT_BASE_URL:-https://github.com/turnkeylinux-apps-test}
 src=$PRODUCTS_DIR/$appliance
 repo_url=$GIT_BASE_URL/$appliance.git
@@ -92,7 +94,10 @@ set -u
     || fatal "BT_ISOS / BT_BUILDS not set in $BT/config/common.cfg"
 [[ -d $BT_ISOS && -d $BT_BUILDS ]] || fatal "$BT_ISOS or $BT_BUILDS missing: $setup_hint"
 sig=$BT/bin/generate-signature
-if grep -q 'Unexpected filename' "$sig" && ! grep -q 'debian-\*-turnkey-\*.tar.gz' "$sig"; then
+# container templates are accepted by recent buildtasks (TKLDev 19.1.1) or
+# after the fix of tkl-build-lxc-setup: both have an "elif" on debian-*-turnkey-*
+if grep -q 'Unexpected filename' "$sig" \
+    && ! grep -Eq '^elif .*\$filename.*debian-.*-turnkey-.*tar' "$sig"; then
     fatal "generate-signature would stop bt-container: $setup_hint"
 fi
 mkdir -p "$ARCHIVE_DIR"

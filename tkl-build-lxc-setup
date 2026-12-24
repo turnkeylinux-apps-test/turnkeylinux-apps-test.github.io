@@ -1,13 +1,18 @@
 #!/bin/bash
-# tkl-build-lxc-setup by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.0 - 2026-10-10 20-18-02
+# tkl-build-lxc-setup by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.1 - 2026-12-24 13-26-31
 #
 # One-time setup of buildtasks for tkl-build-lxc. Each step is done only if
 # needed, so the script can be run any number of times:
 #   1. create $BT/config from config.example
 #   2. create the ISO and build directories set in the config ($BT_ISOS, $BT_BUILDS)
-#   3. fix bin/generate-signature (buildtasks 18.x/19.x), which rejects
-#      container templates (debian-*-turnkey-*.tar.gz) and makes bt-container
-#      end with "FATAL [generate-signature]: Unexpected filename"
+#   3. fix bin/generate-signature of older buildtasks (TKLDev 18.x/19.0), which
+#      rejects container templates (debian-*-turnkey-*.tar.gz) and makes
+#      bt-container end with "FATAL [generate-signature]: Unexpected filename";
+#      the buildtasks of TKLDev 19.1.1 accept them and are left untouched
+#   4. import the TurnKey images GPG key ($BT_GPGKEY) from the local "common",
+#      so that bt-container does not have to download it from a keyserver
+#
+# On a new TKLDev 19.1.1 everything is already in place and nothing changes.
 #
 # The fix is a local change to the buildtasks Git repository. Before updating
 # buildtasks undo it, then run this script again:
@@ -17,7 +22,8 @@
 #   -c   check only: report what is missing, change nothing (exit 1 if missing)
 #
 # Environment (defaults in brackets):
-#   BT   buildtasks directory [/turnkey/buildtasks]
+#   BT         buildtasks directory [/turnkey/buildtasks]
+#   FAB_PATH   fab directory, for the GPG key [/turnkey/fab]
 
 set -Eeuo pipefail
 
@@ -31,10 +37,11 @@ check_only=""
 case ${1:-} in
     "")         ;;
     -c)         check_only="yes" ;;
-    *)          sed -n '/^# Usage:/,/^#   BT /p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    *)          sed -n '/^# Usage:/,/^#   FAB_PATH /p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
 
 BT=${BT:-/turnkey/buildtasks}
+FAB_PATH=${FAB_PATH:-/turnkey/fab}
 sig=$BT/bin/generate-signature
 missing=0
 
@@ -76,6 +83,8 @@ if grep -q 'debian-\*-turnkey-\*.tar.gz' "$sig"; then
     info "generate-signature: fix already present"
 elif ! grep -q 'Unexpected filename' "$sig"; then
     info "generate-signature: no fix needed (this buildtasks version accepts any file)"
+elif grep -Eq '^elif .*\$filename.*debian-.*-turnkey-.*tar' "$sig"; then
+    info "generate-signature: no fix needed (this buildtasks version accepts container templates)"
 elif [[ -n $check_only ]]; then
     info "generate-signature: fix MISSING ($sig)"; missing=1
 else
@@ -88,6 +97,30 @@ else
     grep -q 'debian-\*-turnkey-\*.tar.gz' "$sig" || fatal "generate-signature: fix not applied"
     info "generate-signature: fix applied"
     git -C "$BT" diff --stat -- bin/generate-signature 2>/dev/null || true
+fi
+
+# 4. GPG key: signature-verify stops if it is neither present nor downloadable
+key=${BT_GPGKEY:-}
+if [[ -z $key ]]; then
+    info "GPG key: skipped, BT_GPGKEY not known yet (no config)"
+elif gpg --list-keys "$key" >/dev/null 2>&1; then
+    info "GPG key: already present ($key)"
+elif [[ -n $check_only ]]; then
+    info "GPG key: MISSING ($key)"; missing=1
+else
+    for f in "$FAB_PATH"/common/keys/tkl-*-images.asc; do
+        [[ -f $f ]] || continue
+        # import only the file that holds the configured key
+        if gpg --show-keys --with-colons "$f" 2>/dev/null | grep "^fpr:.*:$key:" >/dev/null; then
+            gpg --quiet --import "$f"
+            break
+        fi
+    done
+    if gpg --list-keys "$key" >/dev/null 2>&1; then
+        info "GPG key: imported ($key)"
+    else
+        info "GPG key: not in $FAB_PATH/common/keys, bt-container will try to download it"
+    fi
 fi
 
 if [[ -n $check_only && $missing -ne 0 ]]; then
