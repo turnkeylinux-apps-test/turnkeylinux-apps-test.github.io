@@ -11,8 +11,8 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 ## Contents
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
-- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle53-beta](#moodle53-beta)
-- [TurnKey Linux 19.0](#turnkey-linux-190): [moodle53-beta](#moodle53-beta-1), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle53-beta](#moodle53-beta), [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 19.0](#turnkey-linux-190): [moodle53-beta](#moodle53-beta-1), [moodle405up-beta](#moodle405up-beta-1)
 - [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea), [mattermost](#mattermost), [gitlab](#gitlab)
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
 - [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
@@ -39,10 +39,45 @@ tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived 
 
 - **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Full build on TKLDev still to be done.
 - **Version:** Moodle 5.3.2, from the latest 5.3.x release tag
-- **Test ISO:** [Test ISO](#)
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle53-beta`
 - **Notes:** Aligned with the official TurnKey Moodle 19.1.1. Installs from the release tag; install from branch is kept as a comment in `conf.d/main`. The same buildcode adapts to Moodle releases with or without the `public/` folder. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
+- **Date:** 24 Dec 2026
+
+### moodle45-beta
+
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.5.17 to 5.3.2 OK. Full build on TKLDev still to be done.
+- **Version:** Moodle 4.5.17 (LTS), PHP 8.2
+- **Pull request:** -
+- **Command:** `tkl-build-lxc turnkey-moodle moodle45-beta`
+- **Notes:** Third step of the upgrade path 4.0.5, 4.1, 4.5, 5.3. Installs the latest 4.5.x release tag. PHP 8.2 is the highest TurnKey lamp plan supported by Moodle 4.5. How to move to the next step: [UPGRADE.md](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle45-beta/UPGRADE.md).
+- **Date:** 24 Dec 2026
+
+### moodle41-beta
+
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.1.22 to 4.5.17 OK. Full build on TKLDev still to be done.
+- **Version:** Moodle 4.1.22 (LTS), PHP 8.1
+- **Pull request:** -
+- **Command:** `tkl-build-lxc turnkey-moodle moodle41-beta`
+- **Notes:** Second step of the upgrade path. Installs the latest 4.1.x release tag. Moodle 4.1 is no longer supported by Moodle: use it only as a step of the upgrade, not for a site open to the Internet. How to move to the next step: [UPGRADE.md](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle41-beta/UPGRADE.md).
+- **Date:** 24 Dec 2026
+
+### moodle405-beta
+
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Upgrade of a test site from 4.0.5 to 4.1.22 OK. Full build on TKLDev still to be done.
+- **Version:** Moodle 4.0.5, PHP 7.4
+- **Pull request:** -
+- **Command:** `tkl-build-lxc turnkey-moodle moodle405-beta`
+- **Notes:** First step of the upgrade path: installs exactly 4.0.5. Moodle 4.0 and PHP 7.4 are no longer supported: use it only as a step of the upgrade, not for a site open to the Internet. How to move to the next step: [UPGRADE.md](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle405-beta/UPGRADE.md).
+- **Date:** 24 Dec 2026
+
+### moodle405up-beta
+
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Whole upgrade path of a test site from Moodle 4.0.5 to 5.3.2 OK, rollback of the first step included. Full build on TKLDev still to be done.
+- **Version:** Moodle 4.0.5, PHP 7.4, upgradable in place to Moodle 5.3 on Debian PHP 8.4
+- **Pull request:** -
+- **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
+- **Notes:** One script for each Moodle and PHP upgrade (`tkl-upgrade-1-moodle41` to `tkl-upgrade-6-php-debian`), plus `tkl-upgrade-check` to run between the steps. Each Moodle release goes into a new directory and the Apache virtual host is moved to it; the last step disables sury.org. Exact order, checks and rollback: [UPGRADE-ROADMAP.txt](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle405up-beta/overlay/root/UPGRADE-ROADMAP.txt).
 - **Date:** 24 Dec 2026
 
 ## TurnKey Linux 19.0
@@ -76,10 +111,9 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).
 - **Version:** Moodle 4.0.5 from tag, upgradable
-- **Test ISO:** [Test ISO](#)
 - **Pull request:** -
-- **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
-- **Notes:** On 24 Dec 2026 a problem that stopped the first boot scripts was fixed: to be rebuilt and tested again. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
+- **Command:** -
+- **Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
 - **Date:** 10 Nov 2026
 
 <details markdown="1">
@@ -123,7 +157,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK.
 - **Version:** GitLab CE, latest at test date
-- **Test ISO:** -
 - **Pull request:** -
 - **Command:** `git clone https://github.com/turnkeylinux-apps/gitlab.git`
 - **Notes:** Re-checked, still works.
@@ -135,7 +168,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK.
 - **Version:** LAMP stack
-- **Test ISO:** -
 - **Pull request:** -
 - **Command:** `git clone --branch master https://github.com/UncleDan/turnkey-lamp.git`
 - **Notes:** Re-checked, still works.
@@ -145,7 +177,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK. Install CRM module OK.
 - **Version:** Odoo 16 (from Odoo apt repository)
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/odoo#23](https://github.com/turnkeylinux-apps/odoo/pull/23)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-odoo.git`
 - **Notes:** Re-checked, still works.
@@ -155,7 +186,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK.
 - **Version:** phpBB 3.3.10
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/phpbb#16](https://github.com/turnkeylinux-apps/phpbb/pull/16)
 - **Command:** `git clone --branch 18-update https://github.com/UncleDan/turnkey-phpbb.git`
 - **Notes:** -
@@ -165,7 +195,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** SuiteCRM 8.4
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/suitecrm#14](https://github.com/turnkeylinux-apps/suitecrm/pull/14), merged by @JedMeister
 - **Command:** `git clone https://github.com/turnkeylinux-apps/suitecrm.git`
 - **Notes:** -
@@ -175,7 +204,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** Drupal 10.x.y, latest at test date
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/drupal10#9](https://github.com/turnkeylinux-apps/drupal10/pull/9), fixed and merged by @JedMeister
 - **Command:** `git clone https://github.com/turnkeylinux-apps/drupal10.git`
 - **Notes:** -
@@ -185,7 +213,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** Concrete CMS 9.2.1
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/concrete-cms#24](https://github.com/turnkeylinux-apps/concrete-cms/pull/24)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-concrete-cms.git`
 - **Notes:** -
@@ -195,7 +222,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** e107 2.3.2
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/e107#19](https://github.com/turnkeylinux-apps/e107/pull/19)
 - **Command:** `git clone --branch 18.0-update-UncleDan https://github.com/UncleDan/turnkey-e107.git`
 - **Notes:** -
@@ -205,7 +231,6 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** EspoCRM 8.0.2
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/espocrm#22](https://github.com/turnkeylinux-apps/espocrm/pull/22)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-espocrm.git`
 - **Notes:** Version bump, re-checked, still works.
@@ -219,7 +244,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** Joomla 4.2.9
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/joomla4#2](https://github.com/turnkeylinux-apps/joomla4/pull/2)
 - **Command:** `git clone https://github.com/turnkeylinux-apps/joomla4.git`
 - **Notes:** -
@@ -229,7 +253,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** WordPress 6.2.2
-- **Test ISO:** -
 - **Pull request:** [OnGle/wordpress#1](https://github.com/OnGle/wordpress/pull/1)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-wordpress.git`
 - **Notes:** Merged by way of @OnGle's repository.
@@ -239,7 +262,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK.
 - **Version:** Foswiki 2.1.8
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/foswiki#7](https://github.com/turnkeylinux-apps/foswiki/pull/7)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/foswiki.git`
 - **Notes:** -
@@ -249,7 +271,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK.
 - **Version:** BookStack v23.06.2
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/bookstack#3](https://github.com/turnkeylinux-apps/bookstack/pull/3)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/bookstack.git`
 - **Notes:** -
@@ -259,7 +280,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK.
 - **Version:** DokuWiki 2023-04-04a "Jack Jackrum"
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/dokuwiki#21](https://github.com/turnkeylinux-apps/dokuwiki/pull/21)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/dokuwiki.git`
 - **Notes:** -
@@ -269,7 +289,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK.
 - **Version:** MediaWiki 1.40.0
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/mediawiki#18](https://github.com/turnkeylinux-apps/mediawiki/pull/18)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/mediawiki.git`
 - **Notes:** -
@@ -279,7 +298,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK.
 - **Version:** Omeka 3.1.1
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/omeka#20](https://github.com/turnkeylinux-apps/omeka/pull/20)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/omeka.git`
 - **Notes:** -
@@ -289,7 +307,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Login OK.
 - **Version:** Mahara 22.10.0
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/mahara#17](https://github.com/turnkeylinux-apps/mahara/pull/17)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/mahara.git`
 - **Notes:** Thanks @OnGle for the hint on the version. Still issues after installation.
@@ -299,7 +316,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Builds OK. Runs OK. Login not verified.
 - **Version:** Ghost 5.57.3
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/ghost#19](https://github.com/turnkeylinux-apps/ghost/pull/19)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/ghost.git`
 - **Notes:** I couldn't figure out how to login.
@@ -309,7 +325,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Broken. Builds OK, PHP error on boot.
 - **Version:** GNU Social x.y.z, latest at test date
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/gnusocial#25](https://github.com/turnkeylinux-apps/gnusocial/pull/25)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/gnusocial.git`
 - **Notes:** `mysqli_num_rows(): Argument #1 ($result) must be of type mysqli_result, bool given` on start page. Maybe a PHP version issue? Code is quite old.
@@ -319,7 +334,6 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 
 - **Status:** Broken. Does not build.
 - **Version:** Canvas x.y.z, latest at test date
-- **Test ISO:** -
 - **Pull request:** -
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/canvas.git`
 - **Notes:** "Unable to locate package libssl1.1". Maybe it depends on Ruby, but I think it is not updated yet.
@@ -357,7 +371,6 @@ make: *** [/usr/share/fab/product.mk:569: build/stamps/root.build] Error 1
 
 - **Status:** Broken. Does not build.
 - **Version:** MoinMoin 2.6.11 (stale from 2014)
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/moinmoin#13](https://github.com/turnkeylinux-apps/moinmoin/pull/13)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/moinmoin.git`
 - **Notes:** Very old software. Seems that "libapache2-mod-wsgi python-flup python-moinmoin" are not recognized in Python 3.
@@ -367,7 +380,6 @@ make: *** [/usr/share/fab/product.mk:569: build/stamps/root.build] Error 1
 
 - **Status:** Broken. Does not build.
 - **Version:** Redmine 5.0.5
-- **Test ISO:** -
 - **Pull request:** [turnkeylinux-apps/redmine#26](https://github.com/turnkeylinux-apps/redmine/pull/26)
 - **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-redmine.git`
 - **Notes:** See the error below.
@@ -420,7 +432,6 @@ make: *** [/usr/share/fab/product.mk:569: build/stamps/root.patched] Error 1
 
 - **Status:** Abandoned. Alpha.
 - **Version:** -
-- **Test ISO:** -
 - **Pull request:** -
 - **Command:** `git clone https://github.com/UncleDan/turnkey-vtigercrm.git`
 - **Notes:** -
