@@ -11,8 +11,8 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 ## Contents
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
-- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle53-beta](#moodle53-beta), [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta)
-- [TurnKey Linux 19.0](#turnkey-linux-190): [moodle53-beta](#moodle53-beta-1), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle53-beta](#moodle53-beta), [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 19.0](#turnkey-linux-190): [moodle53-beta](#moodle53-beta-1), [moodle405up-beta](#moodle405up-beta-1)
 - [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea), [mattermost](#mattermost), [gitlab](#gitlab)
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
 - [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
@@ -71,6 +71,15 @@ tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived 
 - **Notes:** First step of the upgrade path: installs exactly 4.0.5. Moodle 4.0 and PHP 7.4 are no longer supported: use it only as a step of the upgrade, not for a site open to the Internet. How to move to the next step: [UPGRADE.md](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle405-beta/UPGRADE.md).
 - **Date:** 24 Dec 2026
 
+### moodle405up-beta
+
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Whole upgrade path of a test site from Moodle 4.0.5 to 5.3.2 OK, rollback of the first step included. Full build on TKLDev still to be done.
+- **Version:** Moodle 4.0.5, PHP 7.4, upgradable in place to Moodle 5.3 on Debian PHP 8.4
+- **Pull request:** -
+- **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
+- **Notes:** One script for each Moodle and PHP upgrade (`tkl-upgrade-1-moodle41` to `tkl-upgrade-6-php-debian`), plus `tkl-upgrade-check` to run between the steps. Each Moodle release goes into a new directory and the Apache virtual host is moved to it; the last step disables sury.org. Exact order, checks and rollback: [UPGRADE-ROADMAP.txt](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle405up-beta/overlay/root/UPGRADE-ROADMAP.txt).
+- **Date:** 24 Dec 2026
+
 ## TurnKey Linux 19.0
 
 ### moodle53-beta
@@ -103,8 +112,8 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).
 - **Version:** Moodle 4.0.5 from tag, upgradable
 - **Pull request:** -
-- **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
-- **Notes:** On 24 Dec 2026 a problem that stopped the first boot scripts was fixed: to be rebuilt and tested again. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
+- **Command:** -
+- **Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
 - **Date:** 10 Nov 2026
 
 <details markdown="1">
