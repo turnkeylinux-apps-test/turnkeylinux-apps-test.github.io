@@ -9,6 +9,6 @@ Only the repositories that gave problems are listed here.
 |---|---|---|
 | [turnkey-espocrm](https://github.com/turnkeylinux-apps-test/turnkey-espocrm) | Right after the transfer Git access was refused: `Repository 'turnkeylinux-apps-test/turnkey-espocrm' is disabled. Please ask the owner to check their account.` (HTTP 403) | Solved by itself within minutes. Checked again: identical to the state before the move. |
 | [turnkey-redmine](https://github.com/turnkeylinux-apps-test/turnkey-redmine) | Same as above | Solved by itself within minutes. Checked again: identical to the state before the move. |
-| `UncleDan/mediawiki` | Not moved: the repository no longer exists. Its pull request [turnkeylinux-apps/mediawiki#18](https://github.com/turnkeylinux-apps/mediawiki/pull/18) was merged in December 2023. | **Open:** the `git clone` command of [mediawiki](README.md#mediawiki) in the README does not work. |
+| `UncleDan/mediawiki` | Not moved: the repository no longer exists. Its pull request [turnkeylinux-apps/mediawiki#18](https://github.com/turnkeylinux-apps/mediawiki/pull/18) was merged in December 2023. | Solved: the `git clone` command of [mediawiki](README.md#mediawiki) in the README now uses the original project, `turnkeylinux-apps/mediawiki`. |
 
 Left out on purpose: `UncleDan/unifi-va`, a fork of `recklessop/unifi-va`, not a TurnKey appliance.

@@ -291,7 +291,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Login OK.
 - **Version:** MediaWiki 1.40.0
 - **Pull request:** [turnkeylinux-apps/mediawiki#18](https://github.com/turnkeylinux-apps/mediawiki/pull/18)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/mediawiki.git`
+- **Command:** `git clone https://github.com/turnkeylinux-apps/mediawiki.git`
 - **Notes:** -
 - **Date:** 4 Aug 2023
 
