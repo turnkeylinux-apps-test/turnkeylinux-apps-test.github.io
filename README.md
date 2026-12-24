@@ -1,19 +1,6 @@
-```
- @@@@@@    @@@@@@@@    @@@@@@     @@@@@@                                   
-@@@@@@@@  @@@@@@@@@@  @@@@@@@@   @@@@@@@                                   
-     @@@  @@!   @@@@       @@@  !@@                                        
-    @!@   !@!  @!@!@      @!@   !@!                                        
-   !!@    @!@ @! !@!     !!@    !!@@!@!                                    
-  !!:     !@!!!  !!!    !!:     @!!@!!!!                                   
- !:!      !!:!   !!!   !:!      !:!  !:!                                   
-:!:       :!:    !:!  :!:       :!:  !:!                                   
-:: :::::  ::::::: ::  :: :::::  :::: :::                                   
-:: : :::   : : :  :   :: : :::   :: : :                                    
-```
+# TurnKey Linux apps: test results
 
-# TurnKey Linux apps – test results
-
-Personal test results for [TurnKey Linux](https://www.turnkeylinux.org) appliances: does it build, does it log in, does it work after install.
+Personal test results for [TurnKey Linux](https://www.turnkeylinux.org) appliances by Daniele Lolli, aka [UncleDan](https://uncledan.it): does it build, does it log in, does it work after install.
 
 ## About
 
@@ -23,17 +10,21 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 
 ## Contents
 
-- [TKL 19 – current tests](#turnkeylinux-apps---test-19)
-- [Build guide: from buildcode to LXC template](#build-guide-iso-and-lxc-templates)
-- [Archive: TKL 18.1 and earlier (historical)](#archive-tkl-181-and-earlier-historical)
-- [MEMO](#memo)
+- [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
+- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle53-beta](#moodle53-beta)
+- [TurnKey Linux 19.0](#turnkey-linux-190): [moodle53-beta](#moodle53-beta-1), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea), [mattermost](#mattermost), [gitlab](#gitlab)
+- [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
+- [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
+- [TurnKey release not recorded](#turnkey-release-not-recorded): [vtigercrm](#vtigercrm)
+- [Memo](#memo)
 
 ## Build guide: ISO and LXC templates
 
 Step-by-step guide to build an appliance ISO and convert it to a Proxmox-ready LXC template, using `tkl-build-lxc` on TKLDev 19:
 
-- 🇮🇹 Italiano: [Operazioni_ISO_LXC_moodle-beta.md](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/recheck-26.06/Operazioni_ISO_LXC_moodle-beta.md)
-- 🇬🇧 English: [Operations_ISO_LXC_moodle-beta.md](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/recheck-26.06/Operations_ISO_LXC_moodle-beta.md)
+- [Italiano](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operazioni_ISO_LXC_moodle-beta.md)
+- [English](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operations_ISO_LXC_moodle-beta.md)
 
 Quick start (as root on TKLDev, see the guide for details):
 
@@ -42,189 +33,301 @@ tkl-build-lxc-setup                              # one-time setup of buildtasks
 tkl-build-lxc turnkey-moodle moodle53-beta       # ISO + LXC template, archived with hashes
 ```
 
------
+## TurnKey Linux 19.1.1
 
-# turnkeylinux-apps - Test 19
+### moodle53-beta
 
-Moodle appliances built from the `turnkey-moodle` buildcode (one branch per appliance). Besides the two below, the repository also has the branches `moodle45up-beta`, `moodle42up-beta` and `moodle41up-beta` (Moodle 4.5, 4.2 and 4.1 branches), buildable with the same script.
+- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Full build on TKLDev still to be done.
+- **Version:** Moodle 5.3.2, from the latest 5.3.x release tag
+- **Test ISO:** [Test ISO](#)
+- **Pull request:** -
+- **Command:** `tkl-build-lxc turnkey-moodle moodle53-beta`
+- **Notes:** Aligned with the official TurnKey Moodle 19.1.1. Installs from the release tag; install from branch is kept as a comment in `conf.d/main`. The same buildcode adapts to Moodle releases with or without the `public/` folder. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
+- **Date:** 24 Dec 2026
 
-### moodle405up-beta  ➡️ [Test ISO](#)
-* Status: Builds OK. Login OK. Installing plugins is OK (semi-hardened mode)
-* Versions: Moodle 4.0.5 from tag (upgradable) / TurnKey Linux 19
-* Pull request: -
-* Git command: `tkl-build-lxc turnkey-moodle moodle405up-beta`
-* Bugs/Notes: New build scripts. Modified permissions script to support hardened and semi-hardened modes: in hardened mode (default) the admin cannot install plugins interactively, in semi-hardened mode they can. Switch mode with the command `tkl-set-moodle-perms`. The `.git` folder (if present) is reserved to root for upgrades.
-* Date: 10 Nov 2026
+## TurnKey Linux 19.0
 
-```
-Your server does not seem to fully support the following languages:
+### moodle53-beta
 
-    English ‎(en)‎
-    Français ‎(fr)‎
-    Italiano ‎(it)‎
+- **Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).
+- **Version:** Moodle 5.3 (Build: 20261005), from branch MOODLE_503_STABLE
+- **Test ISO:** [v53-beta](https://github.com/turnkeylinux-apps-test/turnkey-moodle/releases/tag/v53-beta) (ISO and LXC template)
+- **Pull request:** -
+- **Command:** -
+- **Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
+- **Date:** 12 Oct 2026
 
-Instead, the global locale (en_AU.UTF-8) will be used to format certain strings such as dates or numbers.
-```
-
------
-
-### moodle53-beta  ➡️ [Test ISO](https://github.com/turnkeylinux-apps-test/turnkey-moodle/releases/tag/v53-beta)
-* Status: Builds OK. Login OK. Installing plugins is OK (semi-hardened mode)
-* Versions: Moodle 5.3.x, branch MOODLE_503_STABLE, Version 5.3 (Build: 20261005) as of today / TurnKey Linux 19
-* Pull request: -
-* Git command: `tkl-build-lxc turnkey-moodle moodle53-beta`
-* Bugs/Notes: New build scripts. Modified permissions script to support hardened and semi-hardened modes: in hardened mode (default) the admin cannot install plugins interactively, in semi-hardened mode they can. Switch mode with the command `tkl-set-moodle-perms`. The `.git` folder (if present) is reserved to root for upgrades.
-* Date: 12 Oct 2026
+<details markdown="1">
+<summary>Message shown after login: missing locales</summary>
 
 ```
 Your server does not seem to fully support the following languages:
 
-    English ‎(en)‎
-    Français ‎(fr)‎
-    Italiano ‎(it)‎
+    English (en)
+    Français (fr)
+    Italiano (it)
 
 Instead, the global locale (en_AU.UTF-8) will be used to format certain strings such as dates or numbers.
 ```
 
------
+</details>
 
-# Archive: TKL 18.1 and earlier (historical)
+### moodle405up-beta
 
-*Everything below is kept as a historical record, unchanged.*
+- **Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).
+- **Version:** Moodle 4.0.5 from tag, upgradable
+- **Test ISO:** [Test ISO](#)
+- **Pull request:** -
+- **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
+- **Notes:** On 24 Dec 2026 a problem that stopped the first boot scripts was fixed: to be rebuilt and tested again. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
+- **Date:** 10 Nov 2026
 
-# turnkeylinux-apps - Test 18.1
+<details markdown="1">
+<summary>Message shown after login: missing locales</summary>
 
-### gitea ➡️ [Test ISO](https://github.com/UncleDan/turnkey-gitea/releases/tag/v18.1-RC1)
-* Status: Builds OK. Still can't login :-(
-* Versions: Gitea 1.25.4 (as of today) / TurnKey Linux 18.1
-* Pull request: https://github.com/turnkeylinux-apps/gitea/pull/17
-* Git command: git clone https://github.com/UncleDan/turnkey-gitea.git -b turnkey-gitea-18.1-RC1
-* Bugs/Notes: *Hotfix for MySql performance needed on TKLdev, for example https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/hotfix-mysqltuner-perl-link.sh* Works out of the box, only updated versions in docs. Still can't login as "gitea" admin.
-* Date: 18 Feb 2026
+```
+Your server does not seem to fully support the following languages:
 
------
+    English (en)
+    Français (fr)
+    Italiano (it)
 
-### mattermost  ➡️ [Test ISO](https://github.com/UncleDan/turnkey-mattermost/releases/tag/turnkey-mattermost-18.1-RC1)
-* Status: Builds OK. Login OK.
-* Versions: Moodle 11.3.1 as of today / TurnKey Linux 18.1
-* Pull request: https://github.com/turnkeylinux-apps/mattermost/pull/16
-* Git command: git clone --branch turnkey-mattermost-18.1-RC1 https://github.com/UncleDan/turnkey-mattermost.git
-* Bugs/Notes: -
-* Date: 13 Feb 2026
-
-```                                                                           
-@@@@@@@   @@@@@@@   @@@@@@@@  @@@  @@@  @@@   @@@@@@   @@@  @@@   @@@@@@   
-@@@@@@@@  @@@@@@@@  @@@@@@@@  @@@  @@@  @@@  @@@@@@@@  @@@  @@@  @@@@@@@   
-@@!  @@@  @@!  @@@  @@!       @@!  @@@  @@!  @@!  @@@  @@!  @@@  !@@       
-!@!  @!@  !@!  @!@  !@!       !@!  @!@  !@!  !@!  @!@  !@!  @!@  !@!       
-@!@@!@!   @!@!!@!   @!!!:!    @!@  !@!  !!@  @!@  !@!  @!@  !@!  !!@@!!    
-!!@!!!    !!@!@!    !!!!!:    !@!  !!!  !!!  !@!  !!!  !@!  !!!   !!@!!!   
-!!:       !!: :!!   !!:       :!:  !!:  !!:  !!:  !!!  !!:  !!!       !:!  
-:!:       :!:  !:!  :!:        ::!!:!   :!:  :!:  !:!  :!:  !:!      !:!   
- ::       ::   :::   :: ::::    ::::     ::  ::::: ::  ::::: ::  :::: ::   
- :         :   : :  : :: ::      :      :     : :  :    : :  :   :: : :    
+Instead, the global locale (en_AU.UTF-8) will be used to format certain strings such as dates or numbers.
 ```
 
-# turnkeylinux-apps - Test Previous Versions
+</details>
 
-### lamp
-* Status: Builds OK. Login OK.
-* Versions: LAMP stack / TurnKey Linux 18.0
-* Pull request: -
-* Git command: git clone --branch master https://github.com/UncleDan/turnkey-lamp.git
-* Bugs/Notes: Re-checked still works.
-* Date: 21 Nov 2024
------
+## TurnKey Linux 18.1
+
+### gitea
+
+- **Status:** Builds OK. Login not working.
+- **Version:** Gitea 1.25.4
+- **Test ISO:** [v18.1-RC1](https://github.com/UncleDan/turnkey-gitea/releases/tag/v18.1-RC1)
+- **Pull request:** [turnkeylinux-apps/gitea#17](https://github.com/turnkeylinux-apps/gitea/pull/17)
+- **Command:** `git clone --branch turnkey-gitea-18.1-RC1 https://github.com/UncleDan/turnkey-gitea.git`
+- **Notes:** Works out of the box, only updated versions in docs. Still can't login as "gitea" admin. A [hotfix for MySQL performance](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/349d972dac51ec75e1c726d862840e86caa37b6f/hotfix-mysqltuner-perl-link.sh) is needed on TKLDev 18.
+- **Date:** 18 Feb 2026
+
+### mattermost
+
+- **Status:** Builds OK. Login OK.
+- **Version:** Mattermost 11.3.1
+- **Test ISO:** [turnkey-mattermost-18.1-RC1](https://github.com/UncleDan/turnkey-mattermost/releases/tag/turnkey-mattermost-18.1-RC1)
+- **Pull request:** [turnkeylinux-apps/mattermost#16](https://github.com/turnkeylinux-apps/mattermost/pull/16)
+- **Command:** `git clone --branch turnkey-mattermost-18.1-RC1 https://github.com/UncleDan/turnkey-mattermost.git`
+- **Notes:** -
+- **Date:** 13 Feb 2026
 
 ### gitlab
-* Status: Builds OK. Login OK.
-* Versions: GitLab CE  (as of today) / TurnKey Linux 18.1
-* Pull request: -
-* Git command: git clone https://github.com/turnkeylinux-apps/gitlab.git
-* Bugs/Notes: Re-checked still works.
-* Date: 4 Jun 2025
------
+
+- **Status:** Builds OK. Login OK.
+- **Version:** GitLab CE, latest at test date
+- **Test ISO:** -
+- **Pull request:** -
+- **Command:** `git clone https://github.com/turnkeylinux-apps/gitlab.git`
+- **Notes:** Re-checked, still works.
+- **Date:** 4 Jun 2025
+
+## TurnKey Linux 18.0
+
+### lamp
+
+- **Status:** Builds OK. Login OK.
+- **Version:** LAMP stack
+- **Test ISO:** -
+- **Pull request:** -
+- **Command:** `git clone --branch master https://github.com/UncleDan/turnkey-lamp.git`
+- **Notes:** Re-checked, still works.
+- **Date:** 21 Nov 2024
+
 ### odoo
-* Status: Builds OK. Login OK. Install CRM module OK.
-* Versions: Odoo 16 (from Odoo apt repository) / TurnKey Linux 18.0
-* Pull request: https://github.com/turnkeylinux-apps/odoo/pull/23
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-odoo.git
-* Bugs/Notes: Re-checked still works.
-* Date: 26 Sep 2023
------
+
+- **Status:** Builds OK. Login OK. Install CRM module OK.
+- **Version:** Odoo 16 (from Odoo apt repository)
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/odoo#23](https://github.com/turnkeylinux-apps/odoo/pull/23)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-odoo.git`
+- **Notes:** Re-checked, still works.
+- **Date:** 26 Sep 2023
+
 ### phpbb
-* Status: Builds OK. Login OK.
-* Versions: phpBB 3.3.10 / TurnKey Linux 18.0
-* Pull request: https://github.com/turnkeylinux-apps/phpbb/pull/16
-* Git command: git clone --branch 18-update https://github.com/UncleDan/turnkey-phpbb.git
-* Bugs/Notes: -
-* Date: 26 Sep 2023
------
-## From here: buggy or to be checked against TKL 18.0
------
+
+- **Status:** Builds OK. Login OK.
+- **Version:** phpBB 3.3.10
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/phpbb#16](https://github.com/turnkeylinux-apps/phpbb/pull/16)
+- **Command:** `git clone --branch 18-update https://github.com/UncleDan/turnkey-phpbb.git`
+- **Notes:** -
+- **Date:** 26 Sep 2023
+
+### suitecrm
+
+- **Status:** Builds OK. Login OK. Merged.
+- **Version:** SuiteCRM 8.4
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/suitecrm#14](https://github.com/turnkeylinux-apps/suitecrm/pull/14), merged by @JedMeister
+- **Command:** `git clone https://github.com/turnkeylinux-apps/suitecrm.git`
+- **Notes:** -
+- **Date:** 25 Sep 2023
+
+### drupal10
+
+- **Status:** Builds OK. Login OK. Merged.
+- **Version:** Drupal 10.x.y, latest at test date
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/drupal10#9](https://github.com/turnkeylinux-apps/drupal10/pull/9), fixed and merged by @JedMeister
+- **Command:** `git clone https://github.com/turnkeylinux-apps/drupal10.git`
+- **Notes:** -
+- **Date:** 22 Sep 2023
+
+### concrete-cms
+
+- **Status:** Builds OK. Login OK. Merged.
+- **Version:** Concrete CMS 9.2.1
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/concrete-cms#24](https://github.com/turnkeylinux-apps/concrete-cms/pull/24)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-concrete-cms.git`
+- **Notes:** -
+- **Date:** -
+
+### e107
+
+- **Status:** Builds OK. Login OK. Merged.
+- **Version:** e107 2.3.2
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/e107#19](https://github.com/turnkeylinux-apps/e107/pull/19)
+- **Command:** `git clone --branch 18.0-update-UncleDan https://github.com/UncleDan/turnkey-e107.git`
+- **Notes:** -
+- **Date:** -
+
+### espocrm
+
+- **Status:** Builds OK. Login OK. Merged.
+- **Version:** EspoCRM 8.0.2
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/espocrm#22](https://github.com/turnkeylinux-apps/espocrm/pull/22)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-espocrm.git`
+- **Notes:** Version bump, re-checked, still works.
+- **Date:** -
+
+## TurnKey Linux 18.0 RC1
+
+Except for the merged ones, these are buggy or still to be checked against TurnKey 18.0.
+
+### joomla4
+
+- **Status:** Builds OK. Login OK. Merged.
+- **Version:** Joomla 4.2.9
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/joomla4#2](https://github.com/turnkeylinux-apps/joomla4/pull/2)
+- **Command:** `git clone https://github.com/turnkeylinux-apps/joomla4.git`
+- **Notes:** -
+- **Date:** 27 Sep 2023
+
+### wordpress
+
+- **Status:** Builds OK. Login OK. Merged.
+- **Version:** WordPress 6.2.2
+- **Test ISO:** -
+- **Pull request:** [OnGle/wordpress#1](https://github.com/OnGle/wordpress/pull/1)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-wordpress.git`
+- **Notes:** Merged by way of @OnGle's repository.
+- **Date:** -
+
 ### foswiki
-* Status: Builds OK. Login OK.
-* Versions: Foswiki 2.1.8 (as of today) / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/foswiki/pull/7
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/foswiki.git
-* Bugs/Notes: -
-* Date: 7 Aug 2023
------
+
+- **Status:** Builds OK. Login OK.
+- **Version:** Foswiki 2.1.8
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/foswiki#7](https://github.com/turnkeylinux-apps/foswiki/pull/7)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/foswiki.git`
+- **Notes:** -
+- **Date:** 7 Aug 2023
+
 ### bookstack
-* Status: Builds OK. Login OK.
-* Versions: BookStack v23.06.2 (as of today) / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/bookstack/pull/3
-* Git command: 
-* Bugs/Notes: -git clone --branch 18-update-UncleDan https://github.com/UncleDan/bookstack.git
-* Date: 4 Aug 2023
------
+
+- **Status:** Builds OK. Login OK.
+- **Version:** BookStack v23.06.2
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/bookstack#3](https://github.com/turnkeylinux-apps/bookstack/pull/3)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/bookstack.git`
+- **Notes:** -
+- **Date:** 4 Aug 2023
+
 ### dokuwiki
-* Status: Builds OK. Login OK.
-* Versions: DokuWiki Release 2023-04-04a "Jack Jackrum" (as of today) / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/dokuwiki/pull/21
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/dokuwiki.git
-* Bugs/Notes: -
-* Date: 4 Aug 2023
------
+
+- **Status:** Builds OK. Login OK.
+- **Version:** DokuWiki 2023-04-04a "Jack Jackrum"
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/dokuwiki#21](https://github.com/turnkeylinux-apps/dokuwiki/pull/21)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/dokuwiki.git`
+- **Notes:** -
+- **Date:** 4 Aug 2023
+
 ### mediawiki
-* Status: Builds OK. Login OK.
-* Versions: MediaWiki 1.40.0 / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/mediawiki/pull/18
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/mediawiki.git
-* Bugs/Notes: -
-* Date: 4 Aug 2023
------
+
+- **Status:** Builds OK. Login OK.
+- **Version:** MediaWiki 1.40.0
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/mediawiki#18](https://github.com/turnkeylinux-apps/mediawiki/pull/18)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/mediawiki.git`
+- **Notes:** -
+- **Date:** 4 Aug 2023
+
 ### omeka
-* Status: Builds OK. Login OK.
-* Versions: Omeka 3.1.1 / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/omeka/pull/20
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/omeka.git
-* Bugs/Notes: -
-* Date: 4 Aug 2023
------
+
+- **Status:** Builds OK. Login OK.
+- **Version:** Omeka 3.1.1
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/omeka#20](https://github.com/turnkeylinux-apps/omeka/pull/20)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/omeka.git`
+- **Notes:** -
+- **Date:** 4 Aug 2023
+
 ### mahara
-* Status: Build OK. Login OK.
-* Versions: Mahara 22.10.0 / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/mahara/pull/17
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/mahara.git
-* Bugs/Notes: Thanks @OnGle for the hint on the version. Still issues after installation
-* Date: 8 Aug 2023
------
-### \*BUG\* ghost
-* Status: Builds OK. Runs OK. Login?
-* Versions: Ghost 5.57.3 (as of today) / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/ghost/pull/19
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/ghost.git
-* Bugs/Notes: I couldn't figure out how to login.
-* Date: 3 Aug 2023
------
-### \*BROKEN\* canvas
-* Status: Does NOT build.
-* Versions: Canvas x.y.z (as of today) / TurnKey Linux 18RC1
-* Pull request: -
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/canvas.git
-* Bugs/Notes: "Unable to locate package libssl1.1" - maybe it depends on Ruby but I think it is not updated yet
-* Date: 3 Aug 2023
+
+- **Status:** Builds OK. Login OK.
+- **Version:** Mahara 22.10.0
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/mahara#17](https://github.com/turnkeylinux-apps/mahara/pull/17)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/mahara.git`
+- **Notes:** Thanks @OnGle for the hint on the version. Still issues after installation.
+- **Date:** 8 Aug 2023
+
+### ghost
+
+- **Status:** Builds OK. Runs OK. Login not verified.
+- **Version:** Ghost 5.57.3
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/ghost#19](https://github.com/turnkeylinux-apps/ghost/pull/19)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/ghost.git`
+- **Notes:** I couldn't figure out how to login.
+- **Date:** 3 Aug 2023
+
+### gnusocial
+
+- **Status:** Broken. Builds OK, PHP error on boot.
+- **Version:** GNU Social x.y.z, latest at test date
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/gnusocial#25](https://github.com/turnkeylinux-apps/gnusocial/pull/25)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/gnusocial.git`
+- **Notes:** `mysqli_num_rows(): Argument #1 ($result) must be of type mysqli_result, bool given` on start page. Maybe a PHP version issue? Code is quite old.
+- **Date:** 3 Aug 2023
+
+### canvas
+
+- **Status:** Broken. Does not build.
+- **Version:** Canvas x.y.z, latest at test date
+- **Test ISO:** -
+- **Pull request:** -
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/canvas.git`
+- **Notes:** "Unable to locate package libssl1.1". Maybe it depends on Ruby, but I think it is not updated yet.
+- **Date:** 3 Aug 2023
+
+<details markdown="1">
+<summary>Build error</summary>
+
 ```
 update-initramfs: Generating /boot/initrd.img-6.1.0-10-amd64
 W: No zstd in /usr/bin:/sbin:/bin, using gzip
@@ -248,30 +351,31 @@ fablib.installer.Error: Errors encountered installing packages
 make: *** [/usr/share/fab/product.mk:569: build/stamps/root.build] Error 1
 ```
 
------
-### \*BROKEN\* gnusocial
-* Status: Builds OK. PHP error on boot
-* Versions: GNU Social x.y.z (as of today) / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/gnusocial/pull/25
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/gnusocial.git
-* Bugs/Notes: "mysqli_num_rows(): Argument #1 ($result) must be of type mysqli_result, bool given" on start page - maybe PHP version issue? Code is quite old.
-* Date: 3 Aug 2023
------
-### \*BROKEN\* moinmoin
-* Status: Does NOT build.
-* Versions: MoinMoin 2.6.11 (stale from 2014) / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/moinmoin/pull/13
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/moinmoin.git
-* Bugs/Notes: Very old software. Seems that "libapache2-mod-wsgi python-flup python-moinmoin" are not recognized in Python3.
-* Date: 4 Aug 2023
------
-### \*BROKEN\* redmine
-* Status: Does NOT build.
-* Versions: Redmine 5.0.5 / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/redmine/pull/26
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-redmine.git
-* Bugs/Notes: Broken. See error below.
-* Date: 8 Aug 2023
+</details>
+
+### moinmoin
+
+- **Status:** Broken. Does not build.
+- **Version:** MoinMoin 2.6.11 (stale from 2014)
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/moinmoin#13](https://github.com/turnkeylinux-apps/moinmoin/pull/13)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/moinmoin.git`
+- **Notes:** Very old software. Seems that "libapache2-mod-wsgi python-flup python-moinmoin" are not recognized in Python 3.
+- **Date:** 4 Aug 2023
+
+### redmine
+
+- **Status:** Broken. Does not build.
+- **Version:** Redmine 5.0.5
+- **Test ISO:** -
+- **Pull request:** [turnkeylinux-apps/redmine#26](https://github.com/turnkeylinux-apps/redmine/pull/26)
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-redmine.git`
+- **Notes:** See the error below.
+- **Date:** 8 Aug 2023
+
+<details markdown="1">
+<summary>Build error</summary>
+
 ```
 + echo 'RBY_VER not set - falling back to latest stable Ruby'
 RBY_VER not set - falling back to latest stable Ruby
@@ -308,79 +412,23 @@ rbenv: version `-l' not installed
 make: *** [/usr/share/fab/product.mk:569: build/stamps/root.patched] Error 1
 ```
 
------ 
-### \*ABANDONED\* vtigercrm
-* Status: ALPHA
-* Pull request: -
-* Git command: git clone https://github.com/UncleDan/turnkey-vtigercrm.git
-* Bugs/Notes: -
-* Date: 8 Aug 2023
------
-## From here: already merged TKL 18.0/18.1
------
-### \*MERGED\* concrete-cms
-* Status: Builds OK. Login OK.
-* Versions: Concrete CMS 9.2.1 / TurnKey Linux 18.0
-* Pull request: https://github.com/turnkeylinux-apps/concrete-cms/pull/24
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-concrete-cms.git
-* Bugs/Notes: -
-* Date: -
------
-### \*MERGED\* drupal10
-* Status: Builds OK. Login OK.
-* Versions: Drupal 10.x.y (as of today) / TurnKey Linux 18.0
-* Pull request: fixed and merged by @JedMeister via https://github.com/turnkeylinux-apps/drupal10/pull/9
-* Git command: git clone https://github.com/turnkeylinux-apps/drupal10.git
-* Bugs/Notes: -
+</details>
 
-* Date: 22 Sep 2023
------
-### \*MERGED\* e107
-* Status: Builds OK. Login OK.
-* Versions: e107 2.3.2 / TurnKey Linux 18.0
-* Pull request: https://github.com/turnkeylinux-apps/e107/pull/19
-* Git command: git clone --branch 18.0-update-UncleDan https://github.com/UncleDan/turnkey-e107.git
-* Bugs/Notes: -
-* Date: -
------
-### \*MERGED\* espocrm
-* Status: Builds OK. Login OK.
-* Versions: EspoCRM 8.0.2 / TurnKey Linux 18.0
-* Pull request: https://github.com/turnkeylinux-apps/espocrm/pull/22
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-espocrm.git
-* Bugs/Notes: Bump version and Re-checked still works.
-* Date: -
------
-### \*MERGED\* joomla4
-* Status: Builds OK. Login OK.
-* Versions: Joomla 4.2.9 (as of today) / TurnKey Linux 18RC1
-* Pull request: https://github.com/turnkeylinux-apps/joomla4/pull/2
-* Git command: git clone https://github.com/turnkeylinux-apps/joomla4.git
-* Bugs/Notes: -
-* Date: 27 Sep 2023
------
-### \*MERGED\* suitecrm
-* Status: Builds OK. Login OK.
-* Versions: SuiteCRM 8.4 / TurnKey Linux 18.0
-* Pull request: merged by @JedMeister via https://github.com/turnkeylinux-apps/suitecrm/pull/14
-* Git command: git clone https://github.com/turnkeylinux-apps/suitecrm.git
-* Bugs/Notes: -
-* Date: 25 Sep 2023
------
-### \*MERGED\* wordpress @OnGle
-* Status: Builds OK. Login OK.
-* Versions: WordPress 6.2.2 (as of today) / TurnKey Linux 18RC1
-* Pull request: https://github.com/OnGle/wordpress/pull/1
-* Git command: git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-wordpress.git
-* Bugs/Notes: -
-* Date: -
------
+## TurnKey release not recorded
 
----
+### vtigercrm
 
-## MEMO
+- **Status:** Abandoned. Alpha.
+- **Version:** -
+- **Test ISO:** -
+- **Pull request:** -
+- **Command:** `git clone https://github.com/UncleDan/turnkey-vtigercrm.git`
+- **Notes:** -
+- **Date:** 8 Aug 2023
 
-### Do this once just after installing:
+## Memo
+
+### Once, just after installing TKLDev
 
 ```
 cd /turnkey
@@ -389,7 +437,7 @@ cd bootstrap
 RELEASE=debian/trixie make clean install
 ```
 
-### Do this for each app to test:
+### For each app to test
 
 ```
 git clone https://github.com/turnkeylinux-apps/myappname
@@ -400,23 +448,18 @@ mkdir -p ../mybuilds ; mv build/product.iso ../mybuilds/$(basename $(pwd))-19.0-
 for f in ../mybuilds/*.iso; do [ -f "$f" ] && [ ! -f "$f.hash" ] && sha256sum "$f" > "$f.hash"; done
 ```
 
-```
-hostnamectl set-hostname moodle4.testdl.it
-```
+### Set the host name
 
 ```
+hostnamectl set-hostname moodle4.testdl.it
 nano /etc/hosts
 ```
 
 ```
-  GNU nano 8.4                                 /etc/hosts *
 127.0.0.1 localhost
 192.168.24.74 moodle4.testdl.it moodle4
-[...]
 ```
 
+### Source of this page
 
-Copy of this in repository:
-```
-https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io
-```
+[turnkeylinux-apps-test/turnkeylinux-apps-test.github.io](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io)
