@@ -23,8 +23,8 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 
 Step-by-step guide to build an appliance ISO and convert it to a Proxmox-ready LXC template, using `tkl-build-lxc` on TKLDev 19.1.1:
 
-- [Italiano](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operazioni_ISO_LXC_moodle-beta.md)
-- [English](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operations_ISO_LXC_moodle-beta.md)
+- [Italiano](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operazioni_ISO_LXC.md)
+- [English](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operations_ISO_LXC.md)
 
 Quick start (as root on TKLDev, see the guide for details):
 

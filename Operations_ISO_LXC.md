@@ -1,28 +1,28 @@
-# From buildcode to LXC template — Moodle beta appliances
+# From buildcode to ISO and LXC template — TurnKey Linux appliances
 
-Version 2.0 — 2026-12-24 13:26 (Europe/Rome). Environment: TKLDev 19.1.1 (Debian 13 Trixie).
+Version 2.1 — 2026-12-24 13:58 (Europe/Rome). Environment: TKLDev 19.1.1 (Debian 13 Trixie).
 
-🇬🇧 English translation of the Italian guide [Operazioni_ISO_LXC_moodle-beta.md](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operazioni_ISO_LXC_moodle-beta.md) 🇮🇹
+🇬🇧 English translation of the Italian guide [Operazioni_ISO_LXC.md](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operazioni_ISO_LXC.md) 🇮🇹
 
 ## Appliances
 
-The buildcode lives in the repository `https://github.com/turnkeylinux-apps-test/turnkey-moodle.git`,
-one branch per appliance:
+This guide applies to any TurnKey appliance whose buildcode lives in a Git repository, with one branch
+per variant. The examples always use `moodle53-beta`: for another appliance replace repository, branch
+and version.
 
-| Branch / name | Moodle (release tag) | PHP | ISO name | LXC template |
-|---|---|---|---|---|
-| `moodle53-beta` | latest 5.3.x | 8.4 (Debian) | `turnkey-moodle53-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle53-beta_19.1.1-1_amd64.tar.gz` |
-| `moodle45-beta` | latest 4.5.x (LTS) | 8.2 | `turnkey-moodle45-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle45-beta_19.1.1-1_amd64.tar.gz` |
-| `moodle41-beta` | latest 4.1.x (LTS) | 8.1 | `turnkey-moodle41-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle41-beta_19.1.1-1_amd64.tar.gz` |
-| `moodle405-beta` | 4.0.5 | 7.4 | `turnkey-moodle405-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle405-beta_19.1.1-1_amd64.tar.gz` |
-| `moodle405up-beta` | 4.0.5, upgradable in place up to 5.3 | 7.4 | `turnkey-moodle405up-beta-19.1.1-trixie-amd64` | `debian-13-turnkey-moodle405up-beta_19.1.1-1_amd64.tar.gz` |
+| What | General form | Example |
+|---|---|---|
+| Repository | `https://github.com/turnkeylinux-apps-test/<repository>.git` | `https://github.com/turnkeylinux-apps-test/turnkey-moodle.git` |
+| Branch / name | `<name>` | `moodle53-beta` |
+| First line of `changelog` | `turnkey-<name>-<version> (1) turnkey; urgency=low` | `turnkey-moodle53-beta-19.1.1 (1) turnkey; urgency=low` |
+| ISO | `turnkey-<name>-<version>-trixie-amd64` | `turnkey-moodle53-beta-19.1.1-trixie-amd64` |
+| LXC template | `debian-13-turnkey-<name>_<version>-1_amd64.tar.gz` | `debian-13-turnkey-moodle53-beta_19.1.1-1_amd64.tar.gz` |
 
-The name comes from the first line of the branch's `changelog` (`turnkey-<name>-19.1.1`) and must match
-the branch name. buildtasks only accepts lowercase letters, digits and hyphens: no uppercase,
-underscores or dots.
+The name in the `changelog` must match the branch name. buildtasks only accepts lowercase letters, digits
+and hyphens: no uppercase, underscores or dots.
 
-The old branches `moodle45up-beta`, `moodle42up-beta` and `moodle41up-beta` are still at 19.0 and use
-`git://git.moodle.org` (see 6.3): do not use them with this guide.
+The appliances already tested, with their commands, are listed in the
+[README](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/README.md).
 
 All commands in this guide are on a single line and must be run as root on TKLDev.
 
@@ -104,8 +104,7 @@ git -C /turnkey/buildtasks checkout bin/generate-signature && git -C /turnkey/bu
 tkl-build-lxc turnkey-moodle moodle53-beta
 ```
 
-First parameter: the repository (`turnkey-moodle`). Second: the branch (`moodle53-beta`,
-`moodle45-beta`, `moodle41-beta`, `moodle405-beta`, `moodle405up-beta`).
+First parameter: the repository (here `turnkey-moodle`). Second: the branch (here `moodle53-beta`).
 
 The script runs 8 steps and stops at the first error, reporting step, line and command:
 
@@ -127,10 +126,11 @@ Rebuild from the current state, without `make clean`:
 tkl-build-lxc -n turnkey-moodle moodle53-beta
 ```
 
-All five in sequence (if one fails it moves on to the next and lists the failed ones at the end):
+Several branches of the same repository in sequence: list them in `BRANCHES`, separated by spaces (if a
+build fails it moves on to the next and lists the failed ones at the end):
 
 ```bash
-F=""; for B in moodle53-beta moodle45-beta moodle41-beta moodle405-beta moodle405up-beta; do tkl-build-lxc turnkey-moodle "$B" || F="$F $B"; done; echo "Fallite:${F:- nessuna}"; ls -lh /turnkey/fab/products/mybuilds/
+REPO=turnkey-moodle; BRANCHES="moodle53-beta"; F=""; for B in $BRANCHES; do tkl-build-lxc "$REPO" "$B" || F="$F $B"; done; echo "Fallite:${F:- nessuna}"; ls -lh /turnkey/fab/products/mybuilds/
 ```
 
 For a build that goes on even if the SSH connection drops, run it as a service (here `moodle53-beta`):
@@ -214,7 +214,7 @@ Resume without redoing the build: with `-n` the script skips `make clean`, so `m
 and only `iso-release`, `bt-container` and archiving are repeated (replace the branch):
 
 ```bash
-tkl-build-lxc -n turnkey-moodle moodle405up-beta
+tkl-build-lxc -n turnkey-moodle moodle53-beta
 ```
 
 To free everything in one go, after listing what will be deleted, see 6.6 (`tkl-build-clean`).
@@ -253,23 +253,24 @@ rm -f /turnkey/fab/bootstraps/bootstrap-trixie-amd64.tar.gz
 Then run the build again (with `-n` if the repository's `build/` folder is still there):
 
 ```bash
-tkl-build-lxc turnkey-moodle moodle405up-beta
+tkl-build-lxc turnkey-moodle moodle53-beta
 ```
 
-### 6.3 Moodle clone refused by git.moodle.org
+### 6.3 Code clone refused (git://)
 
-Symptom, during `make` (step 4):
+Some servers no longer accept anonymous `git://` access. Symptom, during `make` (step 4), in the Moodle
+example:
 
 ```text
 fatal: remote error: git.moodle.org is retiring anonymous git:// access to moodle.git. Please clone https://github.com/moodle/moodle.git instead.: /moodle.git
 ```
 
 In the branch's `conf.d/main` the clone must be done from `https://github.com/moodle/moodle.git` instead of
-`git://git.moodle.org/moodle.git` (already fixed in all the 19.1.1 branches of the initial table).
+`git://git.moodle.org/moodle.git` (already fixed in `moodle53-beta`).
 To see which branches of the repository still use `git://`:
 
 ```bash
-cd /turnkey/fab/products/turnkey-moodle && git fetch -q origin && for b in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin | grep -v '/HEAD$'); do git grep -n 'git://git.moodle.org' "$b" -- conf.d/main; done; cd -
+cd /turnkey/fab/products/turnkey-moodle && git fetch -q origin && for b in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin | grep -v '/HEAD$'); do git grep -n 'git://' "$b" -- conf.d/main; done; cd -
 ```
 
 ### 6.4 What not to delete to free space
@@ -285,7 +286,7 @@ Symptom, during `bt-container` (step 6):
 
 ```text
 FATAL [signature-verify]: failed to download GPG key DEE90D9970AE35D55B7C6C2DC6D254B76A9D9430.
-FATAL [iso-verify]: turnkey-moodle405up-beta-19.0-trixie-amd64.iso.hash verification failed
+FATAL [iso-verify]: turnkey-moodle53-beta-19.1.1-trixie-amd64.iso.hash verification failed
 FATAL [tkl-build-lxc]: step "6/8 build LXC template (bt-container)" failed ...
 ```
 
@@ -324,7 +325,7 @@ curl -sI https://keyserver.ubuntu.com | head -1; gpgconf --kill dirmngr
 Then remove the `.corrupt` file and resume without redoing `make` (replace the branch):
 
 ```bash
-rm -f /mnt/isos/*.corrupt; tkl-build-lxc -n turnkey-moodle moodle405up-beta
+rm -f /mnt/isos/*.corrupt; tkl-build-lxc -n turnkey-moodle moodle53-beta
 ```
 
 From Release 1.1 on, `tkl-build-lxc-setup` imports this key by itself if it is missing. On TKLDev 19.1.1 it is already there.
@@ -425,5 +426,5 @@ mkdir -p ../mybuilds && N=$(turnkey-version build/root.sandbox) && A=${N#turnkey
 - The warning about the missing GPG signature is normal for a local build: the hash is verified anyway.
 - If you rebuild the ISO of an already published appliance, `--force` overwrites the files in `/mnt/isos`;
   the script, instead, stops if a file with the same name already exists in the archive.
-- `bt-container` sets `ON_MEMORY=0.33` only when the name is exactly `moodle`; with the beta
-  names it uses the default value `0.25`.
+- `bt-container` recognizes some appliances by their exact name (for example `moodle`, `gitlab`, `canvas`) and sets a
+  higher `ON_MEMORY` value for them; with other names, such as `moodle53-beta`, it uses the default `0.25`.
