@@ -138,9 +138,9 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login not working.
 - **Version:** Gitea 1.25.4
-- **Test ISO:** [v18.1-RC1](https://github.com/UncleDan/turnkey-gitea/releases/tag/v18.1-RC1)
+- **Test ISO:** [v18.1-RC1](https://github.com/turnkeylinux-apps-test/turnkey-gitea/releases/tag/v18.1-RC1)
 - **Pull request:** [turnkeylinux-apps/gitea#17](https://github.com/turnkeylinux-apps/gitea/pull/17)
-- **Command:** `git clone --branch turnkey-gitea-18.1-RC1 https://github.com/UncleDan/turnkey-gitea.git`
+- **Command:** `git clone --branch turnkey-gitea-18.1-RC1 https://github.com/turnkeylinux-apps-test/turnkey-gitea.git`
 - **Notes:** Works out of the box, only updated versions in docs. Still can't login as "gitea" admin. A [hotfix for MySQL performance](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/349d972dac51ec75e1c726d862840e86caa37b6f/hotfix-mysqltuner-perl-link.sh) is needed on TKLDev 18.
 - **Date:** 18 Feb 2026
 
@@ -148,9 +148,9 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 - **Status:** Builds OK. Login OK.
 - **Version:** Mattermost 11.3.1
-- **Test ISO:** [turnkey-mattermost-18.1-RC1](https://github.com/UncleDan/turnkey-mattermost/releases/tag/turnkey-mattermost-18.1-RC1)
+- **Test ISO:** [turnkey-mattermost-18.1-RC1](https://github.com/turnkeylinux-apps-test/turnkey-mattermost/releases/tag/turnkey-mattermost-18.1-RC1)
 - **Pull request:** [turnkeylinux-apps/mattermost#16](https://github.com/turnkeylinux-apps/mattermost/pull/16)
-- **Command:** `git clone --branch turnkey-mattermost-18.1-RC1 https://github.com/UncleDan/turnkey-mattermost.git`
+- **Command:** `git clone --branch turnkey-mattermost-18.1-RC1 https://github.com/turnkeylinux-apps-test/turnkey-mattermost.git`
 - **Notes:** -
 - **Date:** 13 Feb 2026
 
@@ -170,7 +170,7 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Status:** Builds OK. Login OK.
 - **Version:** LAMP stack
 - **Pull request:** -
-- **Command:** `git clone --branch master https://github.com/UncleDan/turnkey-lamp.git`
+- **Command:** `git clone --branch master https://github.com/turnkeylinux-apps-test/turnkey-lamp.git`
 - **Notes:** Re-checked, still works.
 - **Date:** 21 Nov 2024
 
@@ -179,7 +179,7 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Status:** Builds OK. Login OK. Install CRM module OK.
 - **Version:** Odoo 16 (from Odoo apt repository)
 - **Pull request:** [turnkeylinux-apps/odoo#23](https://github.com/turnkeylinux-apps/odoo/pull/23)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-odoo.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-odoo.git`
 - **Notes:** Re-checked, still works.
 - **Date:** 26 Sep 2023
 
@@ -188,7 +188,7 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Status:** Builds OK. Login OK.
 - **Version:** phpBB 3.3.10
 - **Pull request:** [turnkeylinux-apps/phpbb#16](https://github.com/turnkeylinux-apps/phpbb/pull/16)
-- **Command:** `git clone --branch 18-update https://github.com/UncleDan/turnkey-phpbb.git`
+- **Command:** `git clone --branch 18-update https://github.com/turnkeylinux-apps-test/turnkey-phpbb.git`
 - **Notes:** -
 - **Date:** 26 Sep 2023
 
@@ -215,7 +215,7 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** Concrete CMS 9.2.1
 - **Pull request:** [turnkeylinux-apps/concrete-cms#24](https://github.com/turnkeylinux-apps/concrete-cms/pull/24)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-concrete-cms.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-concrete-cms.git`
 - **Notes:** -
 - **Date:** -
 
@@ -224,7 +224,7 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** e107 2.3.2
 - **Pull request:** [turnkeylinux-apps/e107#19](https://github.com/turnkeylinux-apps/e107/pull/19)
-- **Command:** `git clone --branch 18.0-update-UncleDan https://github.com/UncleDan/turnkey-e107.git`
+- **Command:** `git clone --branch 18.0-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-e107.git`
 - **Notes:** -
 - **Date:** -
 
@@ -233,7 +233,7 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** EspoCRM 8.0.2
 - **Pull request:** [turnkeylinux-apps/espocrm#22](https://github.com/turnkeylinux-apps/espocrm/pull/22)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-espocrm.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-espocrm.git`
 - **Notes:** Version bump, re-checked, still works.
 - **Date:** -
 
@@ -255,7 +255,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Login OK. Merged.
 - **Version:** WordPress 6.2.2
 - **Pull request:** [OnGle/wordpress#1](https://github.com/OnGle/wordpress/pull/1)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-wordpress.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-wordpress.git`
 - **Notes:** Merged by way of @OnGle's repository.
 - **Date:** -
 
@@ -264,7 +264,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Login OK.
 - **Version:** Foswiki 2.1.8
 - **Pull request:** [turnkeylinux-apps/foswiki#7](https://github.com/turnkeylinux-apps/foswiki/pull/7)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/foswiki.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-foswiki.git`
 - **Notes:** -
 - **Date:** 7 Aug 2023
 
@@ -273,7 +273,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Login OK.
 - **Version:** BookStack v23.06.2
 - **Pull request:** [turnkeylinux-apps/bookstack#3](https://github.com/turnkeylinux-apps/bookstack/pull/3)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/bookstack.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-bookstack.git`
 - **Notes:** -
 - **Date:** 4 Aug 2023
 
@@ -282,7 +282,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Login OK.
 - **Version:** DokuWiki 2023-04-04a "Jack Jackrum"
 - **Pull request:** [turnkeylinux-apps/dokuwiki#21](https://github.com/turnkeylinux-apps/dokuwiki/pull/21)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/dokuwiki.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-dokuwiki.git`
 - **Notes:** -
 - **Date:** 4 Aug 2023
 
@@ -300,7 +300,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Login OK.
 - **Version:** Omeka 3.1.1
 - **Pull request:** [turnkeylinux-apps/omeka#20](https://github.com/turnkeylinux-apps/omeka/pull/20)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/omeka.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-omeka.git`
 - **Notes:** -
 - **Date:** 4 Aug 2023
 
@@ -309,7 +309,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Login OK.
 - **Version:** Mahara 22.10.0
 - **Pull request:** [turnkeylinux-apps/mahara#17](https://github.com/turnkeylinux-apps/mahara/pull/17)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/mahara.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-mahara.git`
 - **Notes:** Thanks @OnGle for the hint on the version. Still issues after installation.
 - **Date:** 8 Aug 2023
 
@@ -327,7 +327,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Broken. Builds OK, PHP error on boot.
 - **Version:** GNU Social x.y.z, latest at test date
 - **Pull request:** [turnkeylinux-apps/gnusocial#25](https://github.com/turnkeylinux-apps/gnusocial/pull/25)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/gnusocial.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-gnusocial.git`
 - **Notes:** `mysqli_num_rows(): Argument #1 ($result) must be of type mysqli_result, bool given` on start page. Maybe a PHP version issue? Code is quite old.
 - **Date:** 3 Aug 2023
 
@@ -336,7 +336,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Broken. Does not build.
 - **Version:** Canvas x.y.z, latest at test date
 - **Pull request:** -
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/canvas.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-canvas.git`
 - **Notes:** "Unable to locate package libssl1.1". Maybe it depends on Ruby, but I think it is not updated yet.
 - **Date:** 3 Aug 2023
 
@@ -373,7 +373,7 @@ make: *** [/usr/share/fab/product.mk:569: build/stamps/root.build] Error 1
 - **Status:** Broken. Does not build.
 - **Version:** MoinMoin 2.6.11 (stale from 2014)
 - **Pull request:** [turnkeylinux-apps/moinmoin#13](https://github.com/turnkeylinux-apps/moinmoin/pull/13)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/moinmoin.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-moinmoin.git`
 - **Notes:** Very old software. Seems that "libapache2-mod-wsgi python-flup python-moinmoin" are not recognized in Python 3.
 - **Date:** 4 Aug 2023
 
@@ -382,7 +382,7 @@ make: *** [/usr/share/fab/product.mk:569: build/stamps/root.build] Error 1
 - **Status:** Broken. Does not build.
 - **Version:** Redmine 5.0.5
 - **Pull request:** [turnkeylinux-apps/redmine#26](https://github.com/turnkeylinux-apps/redmine/pull/26)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/turnkey-redmine.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-redmine.git`
 - **Notes:** See the error below.
 - **Date:** 8 Aug 2023
 
@@ -434,7 +434,7 @@ make: *** [/usr/share/fab/product.mk:569: build/stamps/root.patched] Error 1
 - **Status:** Abandoned. Alpha.
 - **Version:** -
 - **Pull request:** -
-- **Command:** `git clone https://github.com/UncleDan/turnkey-vtigercrm.git`
+- **Command:** `git clone https://github.com/turnkeylinux-apps-test/turnkey-vtigercrm.git`
 - **Notes:** -
 - **Date:** 8 Aug 2023
 
