@@ -52,6 +52,7 @@ tkl-build-clean -l                               # list the builds on disk (with
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle45-beta`
 - **Notes:** Third step of the upgrade path 4.0.5, 4.1, 4.5, 5.3. Installs the latest 4.5.x release tag. PHP 8.2 is the highest TurnKey lamp plan supported by Moodle 4.5. How to move to the next step: [UPGRADE.md](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle45-beta/UPGRADE.md).
+- **To do:** add `libapache2-mod-security2` and `libapache2-mod-evasive` to `plan/main` and rebuild: the TurnKey lamp plans for older PHP versions do not include them, so these Apache protections are missing.
 - **Date:** 24 Dec 2026
 
 ### moodle41-beta
@@ -61,6 +62,7 @@ tkl-build-clean -l                               # list the builds on disk (with
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle41-beta`
 - **Notes:** Second step of the upgrade path. Installs the latest 4.1.x release tag. Moodle 4.1 is no longer supported by Moodle: use it only as a step of the upgrade, not for a site open to the Internet. How to move to the next step: [UPGRADE.md](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle41-beta/UPGRADE.md).
+- **To do:** add `libapache2-mod-security2` and `libapache2-mod-evasive` to `plan/main` and rebuild: the TurnKey lamp plans for older PHP versions do not include them, so these Apache protections are missing.
 - **Date:** 24 Dec 2026
 
 ### moodle405-beta
@@ -70,6 +72,7 @@ tkl-build-clean -l                               # list the builds on disk (with
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle405-beta`
 - **Notes:** First step of the upgrade path: installs exactly 4.0.5. Moodle 4.0 and PHP 7.4 are no longer supported: use it only as a step of the upgrade, not for a site open to the Internet. How to move to the next step: [UPGRADE.md](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle405-beta/UPGRADE.md).
+- **To do:** add `libapache2-mod-security2` and `libapache2-mod-evasive` to `plan/main` and rebuild: the TurnKey lamp plans for older PHP versions do not include them, so these Apache protections are missing.
 - **Date:** 24 Dec 2026
 
 ### moodle405up-beta
@@ -79,6 +82,7 @@ tkl-build-clean -l                               # list the builds on disk (with
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
 - **Notes:** One script for each Moodle and PHP upgrade (`tkl-upgrade-1-moodle41` to `tkl-upgrade-6-php-debian`), plus `tkl-upgrade-check` to run between the steps. Each Moodle release goes into a new directory and the Apache virtual host is moved to it; the last step disables sury.org. Exact order, checks and rollback: [UPGRADE-ROADMAP.txt](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle405up-beta/overlay/root/UPGRADE-ROADMAP.txt).
+- **To do:** add `libapache2-mod-security2` and `libapache2-mod-evasive` to `plan/main` and rebuild: the TurnKey lamp plans for older PHP versions do not include them, so these Apache protections are missing.
 - **Date:** 24 Dec 2026
 
 ## TurnKey Linux 19.0
@@ -314,7 +318,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Runs OK. Login not verified.
 - **Version:** Ghost 5.57.3
 - **Pull request:** [turnkeylinux-apps/ghost#19](https://github.com/turnkeylinux-apps/ghost/pull/19)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/ghost.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-ghost.git`
 - **Notes:** I couldn't figure out how to login.
 - **Date:** 3 Aug 2023
 
