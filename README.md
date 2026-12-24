@@ -313,7 +313,7 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Status:** Builds OK. Runs OK. Login not verified.
 - **Version:** Ghost 5.57.3
 - **Pull request:** [turnkeylinux-apps/ghost#19](https://github.com/turnkeylinux-apps/ghost/pull/19)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/UncleDan/ghost.git`
+- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-ghost.git`
 - **Notes:** I couldn't figure out how to login.
 - **Date:** 3 Aug 2023
 
