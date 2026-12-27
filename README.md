@@ -11,9 +11,9 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 ## Contents
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
-- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [gitlab](#gitlab), [gitea28-beta](#gitea28-beta), [openstamanager211-beta](#openstamanager211-beta), [plone62-beta](#plone62-beta), [moodle53-beta](#moodle53-beta), [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), [moodle53-beta](#moodle53-beta), [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
 - [TurnKey Linux 19.0](#turnkey-linux-190): ~~[moodle53-beta](#moodle53-beta-1)~~, ~~[moodle405up-beta](#moodle405up-beta-1)~~
-- [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea), [mattermost](#mattermost), [gitlab](#gitlab-1)
+- [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea-1), [mattermost](#mattermost), [gitlab](#gitlab-1)
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm-1), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
 - [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
 - [Memo](#memo)
@@ -35,7 +35,7 @@ tkl-build-clean -l                               # list the builds on disk (with
 
 ## TurnKey Linux 19.1.1
 
-Summary of 26 December 2026. All the images are unofficial pre-releases, not for production use.
+Summary of 28 December 2026. All the images are unofficial pre-releases, not for production use.
 
 | Appliance | Version | Container test | ISO test | Proposed to TurnKey |
 |---|---|---|---|---|
@@ -45,20 +45,20 @@ Summary of 26 December 2026. All the images are unofficial pre-releases, not for
 | [forgejo](#forgejo) | 15.0.15 LTS | OK | OK | [#2155](https://github.com/turnkeylinux/tracker/issues/2155) |
 | [rustdesk](#rustdesk) | 1.1.16 | OK | OK | [#2157](https://github.com/turnkeylinux/tracker/issues/2157) |
 | [vtigercrm](#vtigercrm) | 8.4.0 | OK | OK | [#2156](https://github.com/turnkeylinux/tracker/issues/2156) |
-| [suitecrm](#suitecrm) | 8.10.4 | OK | to do | after the ISO test |
+| [suitecrm](#suitecrm) | 8.10.4 | OK | OK | [PR #16](https://github.com/turnkeylinux-apps/suitecrm/pull/16) |
+| [openstamanager](#openstamanager) | 2.11.4 | OK | OK | [#2158](https://github.com/turnkeylinux/tracker/issues/2158) |
 | [gitlab](#gitlab) | 19.7.0 | OK | to do | after the ISO test |
-| [gitea28-beta](#gitea28-beta) | 28.5.0 | OK | on hold | - |
-| [openstamanager211-beta](#openstamanager211-beta) | 2.11.4 | OK | to do | - |
-| [plone62-beta](#plone62-beta) | 6.2.4 | OK | to do | - |
+| [gitea](#gitea) | 28.5.0 | OK | to do | after the ISO test |
+| [plone](#plone) | 6.2.4 | OK | to do | after the ISO test |
 
 ### moodle
 
 - **Status:** ISO installed on a VMware virtual machine: acceptance test and restart OK. Container: first boot and acceptance test OK. In use on a test site, moved there from an earlier Moodle 5.3.2.
 - **Version:** Moodle 5.3.2, from its release tag
-- **Release:** -
+- **Release:** [v19.1.2](https://github.com/turnkeylinux-apps-test/turnkey-moodle/releases/tag/v19.1.2) (ISO and LXC template)
 - **Proposal:** [turnkeylinux-apps/moodle#38](https://github.com/turnkeylinux-apps/moodle/pull/38), open
 - **Command:** `git clone --branch moodle-5.3.2 https://github.com/turnkeylinux-apps-test/turnkey-moodle.git`
-- **Notes:** Update of the official TurnKey Moodle. The published test images are those of [moodle53-beta](#moodle53-beta).
+- **Notes:** Update of the official TurnKey Moodle. It replaces the earlier [moodle53-beta](#moodle53-beta).
 - **Date:** 26 Dec 2026
 
 ### proxyserver
@@ -113,12 +113,22 @@ Summary of 26 December 2026. All the images are unofficial pre-releases, not for
 
 ### suitecrm
 
-- **Status:** Container: first boot and acceptance test OK. ISO not installed yet.
+- **Status:** ISO installed on a VMware virtual machine: acceptance test and restart OK. Container: first boot and acceptance test OK.
 - **Version:** SuiteCRM 8.10.4
-- **Release:** [v810-beta-19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-suitecrm/releases/tag/v810-beta-19.1.1) (ISO and LXC template)
-- **Proposal:** -, after the ISO test
+- **Release:** [v19.1.2](https://github.com/turnkeylinux-apps-test/turnkey-suitecrm/releases/tag/v19.1.2) (ISO and LXC template)
+- **Proposal:** [turnkeylinux-apps/suitecrm#16](https://github.com/turnkeylinux-apps/suitecrm/pull/16), open
 - **Command:** `git clone --branch suitecrm-8.10.4 https://github.com/turnkeylinux-apps-test/turnkey-suitecrm.git`
-- **Notes:** The release is the earlier beta build; the branch is the one prepared for the pull request.
+- **Notes:** Update of the official TurnKey SuiteCRM.
+- **Date:** 26 Dec 2026
+
+### openstamanager
+
+- **Status:** ISO installed on a VMware virtual machine: acceptance test and restart OK. Container: first boot and acceptance test OK.
+- **Version:** OpenSTAManager 2.11.4
+- **Release:** [v19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-openstamanager/releases/tag/v19.1.1) (ISO and LXC template)
+- **Proposal:** [tracker#2158](https://github.com/turnkeylinux/tracker/issues/2158), open
+- **Command:** `git clone --branch openstamanager-2.11.4 https://github.com/turnkeylinux-apps-test/turnkey-openstamanager.git`
+- **Notes:** New appliance: technical service and invoicing. OpenSTAManager asks for PHP 8.5, Debian 13 has PHP 8.4: the tests passed with 8.4.
 - **Date:** 26 Dec 2026
 
 ### gitlab
@@ -131,41 +141,31 @@ Summary of 26 December 2026. All the images are unofficial pre-releases, not for
 - **Notes:** At least 4 GB of RAM. The release is the earlier beta build; the branch is the one prepared for the pull request.
 - **Date:** 26 Dec 2026
 
-### gitea28-beta
-
-- **Status:** Container: first boot and acceptance test OK. ISO not installed yet. On hold.
-- **Version:** Gitea 28.5.0
-- **Release:** [v28-beta-19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-gitea/releases/tag/v28-beta-19.1.1) (notes and hash files only)
-- **Proposal:** -
-- **Command:** `git clone --branch gitea28-beta https://github.com/turnkeylinux-apps-test/turnkey-gitea.git`
-- **Notes:** Stays a beta for now: no images to download.
-- **Date:** 25 Dec 2026
-
-### openstamanager211-beta
+### gitea
 
 - **Status:** Container: first boot and acceptance test OK. ISO not installed yet.
-- **Version:** OpenSTAManager 2.11.4
-- **Release:** [v211-beta-19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-openstamanager/releases/tag/v211-beta-19.1.1) (ISO and LXC template)
-- **Proposal:** -
-- **Command:** `git clone --branch openstamanager211-beta https://github.com/turnkeylinux-apps-test/turnkey-openstamanager.git`
-- **Notes:** New appliance. OpenSTAManager asks for PHP 8.5, Debian 13 has PHP 8.4: the tests passed with 8.4.
-- **Date:** 25 Dec 2026
+- **Version:** Gitea 28.5.0
+- **Release:** -
+- **Proposal:** -, after the ISO test
+- **Command:** `git clone --branch gitea-28.5.0 https://github.com/turnkeylinux-apps-test/turnkey-gitea.git`
+- **Notes:** Update of the official TurnKey Gitea. No images to download yet.
+- **Date:** 26 Dec 2026
 
-### plone62-beta
+### plone
 
 - **Status:** Container: first boot and acceptance test OK. ISO not installed yet.
 - **Version:** Plone 6.2.4, classic interface
 - **Release:** [v62-beta-19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-plone/releases/tag/v62-beta-19.1.1) (ISO and LXC template)
-- **Proposal:** -
-- **Command:** `git clone --branch plone62-beta https://github.com/turnkeylinux-apps-test/turnkey-plone.git`
-- **Notes:** Rewritten: the old installer stopped at Plone 5.2. No upgrade path from the old appliance.
-- **Date:** 25 Dec 2026
+- **Proposal:** -, after the ISO test
+- **Command:** `git clone --branch plone-6.2.4 https://github.com/turnkeylinux-apps-test/turnkey-plone.git`
+- **Notes:** Rewritten: the old installer stopped at Plone 5.2. No upgrade path from the old appliance. The release is the earlier beta build.
+- **Date:** 26 Dec 2026
 
 ### moodle53-beta
 
 - **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Full build on TKLDev 19.1.1 OK (ISO and LXC template). An earlier build with the same contents was installed on a VMware virtual machine: OK. Container of the published build: first boot OK.
 - **Version:** Moodle 5.3.2, from the latest 5.3.x release tag
-- **Release:** [v53-beta-19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-moodle/releases/tag/v53-beta-19.1.1) (ISO and LXC template)
+- **Release:** removed, replaced by v19.1.2 of [moodle](#moodle)
 - **Pull request:** -
 - **Command:** `tkl-build-lxc turnkey-moodle moodle53-beta`
 - **Notes:** Aligned with the official TurnKey Moodle 19.1.1. Installs from the release tag; install from branch is kept as a comment in `conf.d/main`. The same buildcode adapts to Moodle releases with or without the `public/` folder. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
@@ -217,7 +217,7 @@ Summary of 26 December 2026. All the images are unofficial pre-releases, not for
 
 - ~~**Status:** Builds OK. Login OK. Installing plugins OK (semi-hardened mode).~~
 - ~~**Version:** Moodle 5.3 (Build: 20261005), from branch MOODLE_503_STABLE~~
-- ~~**Test ISO:** [v53-beta](https://github.com/turnkeylinux-apps-test/turnkey-moodle/releases/tag/v53-beta) (ISO and LXC template)~~
+- ~~**Test ISO:** v53-beta, removed~~
 - ~~**Pull request:** -~~
 - ~~**Command:** -~~
 - ~~**Notes:** Superseded by the 19.1.1 build above: the branch now builds that one. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.~~
