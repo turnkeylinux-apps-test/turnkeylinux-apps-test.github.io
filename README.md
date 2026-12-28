@@ -11,7 +11,7 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 ## Contents
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
-- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), [moodle53-beta](#moodle53-beta), [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), ~~[moodle53-beta](#moodle53-beta)~~, [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
 - [TurnKey Linux 19.0](#turnkey-linux-190): ~~[moodle53-beta](#moodle53-beta-1)~~, ~~[moodle405up-beta](#moodle405up-beta-1)~~
 - [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea-1), [mattermost](#mattermost), [gitlab](#gitlab-1)
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm-1), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
@@ -161,15 +161,15 @@ Summary of 28 December 2026. All the images are unofficial pre-releases, not for
 - **Notes:** Rewritten: the old installer stopped at Plone 5.2. No upgrade path from the old appliance. The release is the earlier beta build.
 - **Date:** 26 Dec 2026
 
-### moodle53-beta
+### ~~moodle53-beta~~
 
-- **Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Full build on TKLDev 19.1.1 OK (ISO and LXC template). An earlier build with the same contents was installed on a VMware virtual machine: OK. Container of the published build: first boot OK.
-- **Version:** Moodle 5.3.2, from the latest 5.3.x release tag
-- **Release:** removed, replaced by v19.1.2 of [moodle](#moodle)
-- **Pull request:** -
-- **Command:** `tkl-build-lxc turnkey-moodle moodle53-beta`
-- **Notes:** Aligned with the official TurnKey Moodle 19.1.1. Installs from the release tag; install from branch is kept as a comment in `conf.d/main`. The same buildcode adapts to Moodle releases with or without the `public/` folder. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.
-- **Date:** 25 Dec 2026
+- ~~**Status:** Install, login, cron and permissions OK in a Debian 13 test environment. Full build on TKLDev 19.1.1 OK (ISO and LXC template). An earlier build with the same contents was installed on a VMware virtual machine: OK. Container of the published build: first boot OK.~~
+- ~~**Version:** Moodle 5.3.2, from the latest 5.3.x release tag~~
+- ~~**Release:** removed, replaced by v19.1.2 of [moodle](#moodle)~~
+- ~~**Pull request:** -~~
+- ~~**Command:** `tkl-build-lxc turnkey-moodle moodle53-beta`~~
+- ~~**Notes:** Superseded by [moodle](#moodle) above. Aligned with the official TurnKey Moodle 19.1.1. Installs from the release tag; install from branch is kept as a comment in `conf.d/main`. The same buildcode adapts to Moodle releases with or without the `public/` folder. In hardened mode (default) the admin cannot install plugins from the web interface, in semi-hardened mode they can: switch with `tkl-set-moodle-perms`. The `.git` folder is reserved to root for upgrades.~~
+- ~~**Date:** 25 Dec 2026~~
 
 ### moodle45-beta
 
