@@ -1,5 +1,5 @@
 #!/bin/bash
-# tkl-build-lxc-setup by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.1 - 2026-12-24 13-26-31
+# tkl-build-lxc-setup by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.2 - 2026-12-29 14-00-00
 #
 # One-time setup of buildtasks for tkl-build-lxc. Each step is done only if
 # needed, so the script can be run any number of times:
@@ -9,12 +9,15 @@
 #      rejects container templates (debian-*-turnkey-*.tar.gz) and makes
 #      bt-container end with "FATAL [generate-signature]: Unexpected filename";
 #      the buildtasks of TKLDev 19.1.1 accept them and are left untouched
-#   4. import the TurnKey images GPG key ($BT_GPGKEY) from the local "common",
+#   4. let $BT_PROFILES of the config be changed from the environment, where
+#      the program that makes the TKLBAM profiles cannot run: tkl-build-lxc uses
+#      it to skip the profile of the official appliances
+#   5. import the TurnKey images GPG key ($BT_GPGKEY) from the local "common",
 #      so that bt-container does not have to download it from a keyserver
 #
-# On a new TKLDev 19.1.1 everything is already in place and nothing changes.
+# On a new TKLDev 19.1.1 only step 4 is needed.
 #
-# The fix is a local change to the buildtasks Git repository. Before updating
+# The fix of step 3 is a local change to the buildtasks repository. Before updating
 # buildtasks undo it, then run this script again:
 #   git -C /turnkey/buildtasks checkout bin/generate-signature && git -C /turnkey/buildtasks pull
 #
@@ -99,7 +102,22 @@ else
     git -C "$BT" diff --stat -- bin/generate-signature 2>/dev/null || true
 fi
 
-# 4. GPG key: signature-verify stops if it is neither present nor downloadable
+# 4. TKLBAM profiles
+interpreter=$(sed -n '1s/^#! *\([^ ]*\).*/\1/p' "$BT/bin/generate-tklbam-profile" 2>/dev/null || true)
+if [[ ! -f $BT/config/common.cfg ]]; then
+    info "TKLBAM profiles: skipped, no config yet"
+elif [[ -n $interpreter && -x $interpreter ]]; then
+    info "TKLBAM profiles: no change needed ($interpreter present)"
+elif ! grep -Eq '^export BT_PROFILES=[^$"]+$' "$BT/config/common.cfg"; then
+    info "TKLBAM profiles: BT_PROFILES of the config is not a fixed value, left as it is"
+elif [[ -n $check_only ]]; then
+    info "TKLBAM profiles: change of BT_PROFILES MISSING ($BT/config/common.cfg)"; missing=1
+else
+    sed -Ei 's|^export BT_PROFILES=([^$"]+)$|export BT_PROFILES="${BT_PROFILES:-\1}"|' "$BT/config/common.cfg"
+    info "TKLBAM profiles: BT_PROFILES can be changed from the environment ($BT/config/common.cfg)"
+fi
+
+# 5. GPG key: signature-verify stops if it is neither present nor downloadable
 key=${BT_GPGKEY:-}
 if [[ -z $key ]]; then
     info "GPG key: skipped, BT_GPGKEY not known yet (no config)"

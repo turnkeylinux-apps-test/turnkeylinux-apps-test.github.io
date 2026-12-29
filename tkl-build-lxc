@@ -1,5 +1,5 @@
 #!/bin/bash
-# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.1 - 2026-12-24 13-26-31
+# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.2 - 2026-12-29 14-00-00
 #
 # Build a TurnKey appliance from a Git branch of its buildcode and turn it
 # into a Proxmox LXC template, stopping at the first error:
@@ -7,7 +7,7 @@
 #      tkl-build-lxc-setup, which must have been run before)
 #   2. clone of the buildcode repository (first time) or fetch, then checkout
 #      of the requested branch, fast-forwarded to the remote one
-#   3. check of the appliance name in the changelog
+#   3. appliance name and version from the changelog, TKLBAM profile
 #   4. make clean && make                     -> build/product.iso
 #   5. iso-release                            -> $BT_ISOS/<name>.iso(.hash)
 #   6. bt-container                           -> $BT_BUILDS/container/*.tar.gz(.hash)
@@ -17,9 +17,9 @@
 # Usage: tkl-build-lxc [-n] APPLIANCE BRANCH
 #   APPLIANCE   buildcode repository, cloned from $GIT_BASE_URL/APPLIANCE.git
 #               into $PRODUCTS_DIR/APPLIANCE (e.g. turnkey-moodle)
-#   BRANCH      Git branch to build (e.g. moodle53-beta); it must match the
-#               appliance name in the first line of the changelog
-#               (turnkey-<BRANCH>-<version>)
+#   BRANCH      Git branch to build (e.g. main or moodle53-beta); the name of
+#               the appliance is the one in the first line of the changelog
+#               (turnkey-<NAME>-<version>), whatever the branch is called
 #   -n          no clean: skip "make clean" (rebuild from the current state)
 #
 # Environment (defaults in brackets):
@@ -79,8 +79,9 @@ done
 [[ -x $BT/bt-container && -x $BT/bin/iso-release ]] \
     || fatal "buildtasks not found in $BT"
 [[ $appliance =~ ^[A-Za-z0-9._-]+$ ]] || fatal "invalid appliance name: $appliance"
-[[ $branch =~ ^[a-z0-9-]+$ ]] \
-    || fatal "branch '$branch': buildtasks accepts only lowercase letters, digits and hyphens"
+[[ $branch =~ ^[A-Za-z0-9][A-Za-z0-9._/+-]*$ ]] \
+    && git check-ref-format "refs/heads/$branch" \
+    || fatal "invalid branch name: $branch"
 
 # one-time setup (tkl-build-lxc-setup): checked here, never done here
 setup_hint="run tkl-build-lxc-setup first"
@@ -134,16 +135,31 @@ fi
 info "$(git log -1 --format='HEAD %h %ad %s' --date=short)"
 
 # --------------------------------------------------------------------------
-step "3/8 appliance name in changelog"
+step "3/8 appliance name in changelog, TKLBAM profile"
 
 line1=$(head -n 1 changelog)
 [[ $line1 =~ ^turnkey-([a-z0-9-]+)-([0-9.]+)\  ]] \
-    || fatal "changelog first line not valid for buildtasks: $line1"
+    || fatal "changelog first line not valid for buildtasks (lowercase letters, digits and hyphens): $line1"
 cl_name=${BASH_REMATCH[1]}
 cl_version=${BASH_REMATCH[2]}
-[[ $cl_name == "$branch" ]] \
-    || fatal "changelog names the appliance '$cl_name', branch is '$branch'"
 info "appliance $cl_name, version $cl_version"
+
+# for the official appliances iso-release also makes the TKLBAM profile, with a
+# program that needs /usr/lib/tklbam-pypy2: where it is missing the build would
+# stop at step 5, so the profile is skipped
+profile_cmd=$BT/bin/generate-tklbam-profile
+if [[ -n ${BT_PROFILES:-} && -e $BT_PROFILES/$cl_name ]]; then
+    interpreter=$(sed -n '1s/^#! *\([^ ]*\).*/\1/p' "$profile_cmd")
+    if [[ ! -x $interpreter ]]; then
+        no_profiles=/nonexistent/tklbam-profiles
+        # shellcheck disable=SC2016  # expanded by the inner shell
+        [[ $(BT_PROFILES=$no_profiles bash -c 'source "$1"; echo "$BT_PROFILES"' _ \
+                "$BT/config/common.cfg") == "$no_profiles" ]] \
+            || fatal "the TKLBAM profile of $cl_name cannot be made ($interpreter missing) nor skipped: $setup_hint"
+        export BT_PROFILES=$no_profiles
+        info "WARNING: TKLBAM profile of $cl_name skipped, $interpreter is missing"
+    fi
+fi
 
 # --------------------------------------------------------------------------
 step "4/8 build ISO (make)"
@@ -157,8 +173,8 @@ make
 [[ -f build/product.iso ]] || fatal "build/product.iso not created"
 iso_time=$(date -u -r build/product.iso +%Y-%m-%d_%H-%MUTC)
 name=$(turnkey-version build/root.sandbox)
-[[ $name == "turnkey-$branch-"* ]] \
-    || fatal "unexpected ISO name '$name' (expected turnkey-$branch-...)"
+[[ $name == "turnkey-$cl_name-"* ]] \
+    || fatal "unexpected ISO name '$name' (expected turnkey-$cl_name-...)"
 info "ISO $name, created $iso_time"
 
 # --------------------------------------------------------------------------
@@ -172,13 +188,13 @@ step "5/8 publish ISO in $BT_ISOS (iso-release)"
 step "6/8 build LXC template (bt-container)"
 
 container_dir=$BT_BUILDS/container
-rm -f "$container_dir"/debian-*-turnkey-"${branch}"_*.tar.gz{,.hash,.buildenv}
+rm -f "$container_dir"/debian-*-turnkey-"${cl_name}"_*.tar.gz{,.hash,.buildenv}
 "$BT/bt-container" "${name#turnkey-}"
 shopt -s nullglob
-templates=("$container_dir"/debian-*-turnkey-"${branch}"_*.tar.gz)
+templates=("$container_dir"/debian-*-turnkey-"${cl_name}"_*.tar.gz)
 shopt -u nullglob
 [[ ${#templates[@]} -eq 1 ]] \
-    || fatal "expected one template for $branch in $container_dir, found ${#templates[@]}"
+    || fatal "expected one template for $cl_name in $container_dir, found ${#templates[@]}"
 
 # --------------------------------------------------------------------------
 step "7/8 archive in $ARCHIVE_DIR with ISO time $iso_time"
@@ -215,5 +231,5 @@ done
 
 trap - ERR
 echo
-info "done: $branch ($cl_version) built at $iso_time"
+info "done: $cl_name $cl_version (branch $branch) built at $iso_time"
 for n in "${archived[@]}"; do ls -lh "$ARCHIVE_DIR/$n" "$ARCHIVE_DIR/$n.hash"; done

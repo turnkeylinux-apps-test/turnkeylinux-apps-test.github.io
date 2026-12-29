@@ -1,6 +1,6 @@
 # Da buildcode a ISO e template LXC — appliance TurnKey Linux
 
-Versione 2.1 — 2026-12-24 13:58 (Europe/Rome). Ambiente: TKLDev 19.1.1 (Debian 13 Trixie).
+Versione 2.2 — 2026-12-29 14:00 (Europe/Rome). Ambiente: TKLDev 19.1.1 (Debian 13 Trixie).
 
 🇬🇧 English version: [Operations_ISO_LXC.md](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/Operations_ISO_LXC.md)
 
@@ -13,13 +13,14 @@ repository, branch e versione.
 | Cosa | Forma generale | Esempio |
 |---|---|---|
 | Repository | `https://github.com/turnkeylinux-apps-test/<repository>.git` | `https://github.com/turnkeylinux-apps-test/turnkey-moodle.git` |
-| Branch / nome | `<nome>` | `moodle53-beta` |
+| Branch | qualsiasi nome valido per Git | `moodle53-beta` |
 | Prima riga del `changelog` | `turnkey-<nome>-<versione> (1) turnkey; urgency=low` | `turnkey-moodle53-beta-19.1.1 (1) turnkey; urgency=low` |
 | ISO | `turnkey-<nome>-<versione>-trixie-amd64` | `turnkey-moodle53-beta-19.1.1-trixie-amd64` |
 | Template LXC | `debian-13-turnkey-<nome>_<versione>-1_amd64.tar.gz` | `debian-13-turnkey-moodle53-beta_19.1.1-1_amd64.tar.gz` |
 
-Il nome nel `changelog` deve coincidere con quello del branch. buildtasks accetta solo minuscole, numeri
-e trattini: niente maiuscole, underscore o punti.
+Il nome dell'appliance è quello nel `changelog`: il branch può chiamarsi in un altro modo, per esempio `main`
+(dalla Release 1.2 degli script). Nel nome dell'appliance buildtasks accetta solo minuscole, numeri e
+trattini: niente maiuscole, underscore o punti.
 
 Le appliance già provate, con i relativi comandi, sono elencate nel
 [README](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/main/README.md).
@@ -48,7 +49,7 @@ RAW=https://raw.githubusercontent.com/turnkeylinux-apps-test/turnkeylinux-apps-t
 
 Ogni script viene installato solo se il download è riuscito e il file è davvero uno script bash
 (niente pagine di errore al posto dello script). Per ciascuno viene mostrata la riga con nome e
-release, ad esempio `# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.1 - …`.
+release, ad esempio `# tkl-build-lxc by Daniele Lolli (UncleDan) feat. Claude AI - Release 1.2 - …`.
 Per aggiornare gli script basta rilanciare lo stesso comando.
 
 In alternativa, se i file sono già sulla macchina, dalla cartella in cui si trovano:
@@ -76,9 +77,12 @@ Controlla, e completa solo dove manca qualcosa:
   `bootstrap-*.tar.gz`, quindi `bt-container` finirebbe con
   `FATAL [generate-signature]: Unexpected filename` sul `.tar.gz` del container;
 - la chiave GPG delle immagini TurnKey, presa da `/turnkey/fab/common/keys` (vedi 6.5).
+- i profili TKLBAM: per le appliance ufficiali (`moodle`, `wordpress`…) `iso-release` ne crea anche uno, con un
+  programma che richiede `/usr/lib/tklbam-pypy2`, assente su TKLDev 19.1.1. Il setup rende `BT_PROFILES`
+  modificabile nella `config`, così `tkl-build-lxc` può saltare il profilo invece di fermarsi.
 
-Su una TKLDev 19.1.1 appena installata è già tutto a posto, compreso `generate-signature`, che ora accetta i
-template: lo script lo conferma e non modifica nulla. Servono gli script dalla Release 1.1 in poi: la 1.0
+Su una TKLDev 19.1.1 appena installata manca solo quest'ultimo punto. Il resto è già a posto, compreso `generate-signature`, che ora accetta i
+template. Servono gli script dalla Release 1.1 in poi: la 1.0
 non riconosce i nuovi buildtasks e li modifica senza motivo.
 
 ```bash
@@ -112,7 +116,7 @@ Lo script esegue 8 passi e si ferma al primo errore, indicando passo, riga e com
 2. clone del repository in `/turnkey/fab/products/turnkey-moodle` la prima volta, poi `fetch` e
    checkout del branch portato allo stato remoto (si ferma con modifiche non committate, branch
    divergente o inesistente, `origin` diverso);
-3. controllo che il changelog chiami l'appliance come il branch;
+3. nome e versione dell'appliance dal changelog; il profilo TKLBAM viene saltato, con un avviso, se non si può creare;
 4. `make clean && make`;
 5. `iso-release` → `/mnt/isos/<nome>.iso` e `.hash`;
 6. `bt-container` → `/mnt/builds/container/*.tar.gz` e `.hash`;
