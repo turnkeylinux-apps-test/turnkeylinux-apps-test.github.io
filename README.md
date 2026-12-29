@@ -13,9 +13,9 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
 - [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [wordpress](#wordpress), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), ~~[moodle53-beta](#moodle53-beta)~~, [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
 - [TurnKey Linux 19.0](#turnkey-linux-190): ~~[moodle53-beta](#moodle53-beta-1)~~, ~~[moodle405up-beta](#moodle405up-beta-1)~~
-- [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea-1), [mattermost](#mattermost), [gitlab](#gitlab-1)
-- [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm-1), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
-- [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress-1), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
+- [TurnKey Linux 18.1](#turnkey-linux-181): ~~[gitea](#gitea-1)~~, [mattermost](#mattermost), ~~[gitlab](#gitlab-1)~~
+- [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), ~~[suitecrm](#suitecrm-1)~~, [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
+- [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), ~~[wordpress](#wordpress-1)~~, [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
 - [Memo](#memo)
 
 ## Build guide: ISO and LXC templates
@@ -271,15 +271,15 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 
 ## TurnKey Linux 18.1
 
-### gitea
+### ~~gitea~~
 
-- **Status:** Builds OK. Login not working.
-- **Version:** Gitea 1.25.4
-- **Test ISO:** [v18.1-RC1](https://github.com/turnkeylinux-apps-test/turnkey-gitea/releases/tag/v18.1-RC1), image removed
-- **Pull request:** [turnkeylinux-apps/gitea#17](https://github.com/turnkeylinux-apps/gitea/pull/17), closed
-- **Command:** `git clone --branch turnkey-gitea-18.1-RC1 https://github.com/turnkeylinux-apps-test/turnkey-gitea.git`
-- **Notes:** Works out of the box, only updated versions in docs. Still can't login as "gitea" admin. A [hotfix for MySQL performance](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/349d972dac51ec75e1c726d862840e86caa37b6f/hotfix-mysqltuner-perl-link.sh) is needed on TKLDev 18.
-- **Date:** 18 Feb 2026
+- ~~**Status:** Builds OK. Login not working.~~
+- ~~**Version:** Gitea 1.25.4~~
+- ~~**Test ISO:** [v18.1-RC1](https://github.com/turnkeylinux-apps-test/turnkey-gitea/releases/tag/v18.1-RC1), image removed~~
+- ~~**Pull request:** [turnkeylinux-apps/gitea#17](https://github.com/turnkeylinux-apps/gitea/pull/17), closed~~
+- ~~**Command:** `git clone --branch turnkey-gitea-18.1-RC1 https://github.com/turnkeylinux-apps-test/turnkey-gitea.git`~~
+- ~~**Notes:** Superseded by the 19.1.1 version, [gitea](#gitea). Works out of the box, only updated versions in docs. Still can't login as "gitea" admin. A [hotfix for MySQL performance](https://github.com/turnkeylinux-apps-test/turnkeylinux-apps-test.github.io/blob/349d972dac51ec75e1c726d862840e86caa37b6f/hotfix-mysqltuner-perl-link.sh) is needed on TKLDev 18.~~
+- ~~**Date:** 18 Feb 2026~~
 
 ### mattermost
 
@@ -291,14 +291,14 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Notes:** -
 - **Date:** 13 Feb 2026
 
-### gitlab
+### ~~gitlab~~
 
-- **Status:** Builds OK. Login OK.
-- **Version:** GitLab CE, latest at test date
-- **Pull request:** -
-- **Command:** `git clone https://github.com/turnkeylinux-apps/gitlab.git`
-- **Notes:** Re-checked, still works.
-- **Date:** 4 Jun 2025
+- ~~**Status:** Builds OK. Login OK.~~
+- ~~**Version:** GitLab CE, latest at test date~~
+- ~~**Pull request:** -~~
+- ~~**Command:** `git clone https://github.com/turnkeylinux-apps/gitlab.git`~~
+- ~~**Notes:** Superseded by the 19.1.1 version, [gitlab](#gitlab). Re-checked, still works.~~
+- ~~**Date:** 4 Jun 2025~~
 
 ## TurnKey Linux 18.0
 
@@ -329,14 +329,14 @@ Instead, the global locale (en_AU.UTF-8) will be used to format certain strings 
 - **Notes:** -
 - **Date:** 26 Sep 2023
 
-### suitecrm
+### ~~suitecrm~~
 
-- **Status:** Builds OK. Login OK. Merged.
-- **Version:** SuiteCRM 8.4
-- **Pull request:** [turnkeylinux-apps/suitecrm#14](https://github.com/turnkeylinux-apps/suitecrm/pull/14), merged by @JedMeister
-- **Command:** `git clone https://github.com/turnkeylinux-apps/suitecrm.git`
-- **Notes:** -
-- **Date:** 25 Sep 2023
+- ~~**Status:** Builds OK. Login OK. Merged.~~
+- ~~**Version:** SuiteCRM 8.4~~
+- ~~**Pull request:** [turnkeylinux-apps/suitecrm#14](https://github.com/turnkeylinux-apps/suitecrm/pull/14), merged by @JedMeister~~
+- ~~**Command:** `git clone https://github.com/turnkeylinux-apps/suitecrm.git`~~
+- ~~**Notes:** Superseded by the 19.1.1 version, [suitecrm](#suitecrm).~~
+- ~~**Date:** 25 Sep 2023~~
 
 ### drupal10
 
@@ -387,14 +387,14 @@ Except for the merged ones, these are buggy or still to be checked against TurnK
 - **Notes:** -
 - **Date:** 27 Sep 2023
 
-### wordpress
+### ~~wordpress~~
 
-- **Status:** Builds OK. Login OK. Merged.
-- **Version:** WordPress 6.2.2
-- **Pull request:** [OnGle/wordpress#1](https://github.com/OnGle/wordpress/pull/1)
-- **Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-wordpress.git`
-- **Notes:** Merged by way of @OnGle's repository.
-- **Date:** -
+- ~~**Status:** Builds OK. Login OK. Merged.~~
+- ~~**Version:** WordPress 6.2.2~~
+- ~~**Pull request:** [OnGle/wordpress#1](https://github.com/OnGle/wordpress/pull/1)~~
+- ~~**Command:** `git clone --branch 18-update-UncleDan https://github.com/turnkeylinux-apps-test/turnkey-wordpress.git`~~
+- ~~**Notes:** Superseded by the 19.1.1 version, [wordpress](#wordpress). Merged by way of @OnGle's repository.~~
+- ~~**Date:** -~~
 
 ### foswiki
 
