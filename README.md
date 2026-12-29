@@ -47,7 +47,7 @@ Summary of 29 December 2026. All the images are unofficial pre-releases, not for
 | [vtigercrm](#vtigercrm) | 8.4.0 | OK | OK | [#2156](https://github.com/turnkeylinux/tracker/issues/2156) |
 | [suitecrm](#suitecrm) | 8.10.4 | OK | OK | [PR #16](https://github.com/turnkeylinux-apps/suitecrm/pull/16) |
 | [openstamanager](#openstamanager) | 2.11.4 | OK | OK | [#2158](https://github.com/turnkeylinux/tracker/issues/2158) |
-| [wordpress](#wordpress) | 7.2 | to do | OK | - |
+| [wordpress](#wordpress) | 7.2 | OK | OK | - |
 | [gitlab](#gitlab) | 19.7.0 | OK | to do | after the ISO test |
 | [gitea](#gitea) | 28.5.0 | OK | to do | after the ISO test |
 | [plone](#plone) | 6.2.4 | OK | to do | after the ISO test |
@@ -134,12 +134,12 @@ Summary of 29 December 2026. All the images are unofficial pre-releases, not for
 
 ### wordpress
 
-- **Status:** ISO installed on a VMware virtual machine: acceptance test, plugins and themes from the dashboard, and restart OK. Container not tested yet.
+- **Status:** ISO installed on a VMware virtual machine: acceptance test, plugins and themes from the dashboard, and restart OK. Container: first boot, acceptance test and restart OK. Published on the Internet through the reverse proxy for a test, then withdrawn.
 - **Version:** WordPress 7.2
 - **Release:** [v19.1.2](https://github.com/turnkeylinux-apps-test/turnkey-wordpress/releases/tag/v19.1.2) (ISO and LXC template)
 - **Proposal:** -
 - **Command:** `git clone --branch wordpress-7.2 https://github.com/turnkeylinux-apps-test/turnkey-wordpress.git`
-- **Notes:** Update of the official TurnKey WordPress 19.1.1. Updates of plugins and themes work from the dashboard, security releases of the core are installed every night, `turnkey-wordpress-update` goes back if a step fails. Email needs an authenticated SMTP server: a message sent directly was refused by the receiving server. Not tested yet: publication on the Internet through a reverse proxy.
+- **Notes:** Update of the official TurnKey WordPress 19.1.1. Updates of plugins and themes work from the dashboard, security releases of the core are installed every night, `turnkey-wordpress-update` goes back if a step fails. Email needs an authenticated SMTP server: a message sent directly was refused by the receiving server.
 - **Date:** 29 Dec 2026
 
 ### gitlab
