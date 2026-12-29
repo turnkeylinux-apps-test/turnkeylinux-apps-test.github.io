@@ -11,11 +11,11 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 ## Contents
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
-- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), ~~[moodle53-beta](#moodle53-beta)~~, [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
+- [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [wordpress](#wordpress), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), ~~[moodle53-beta](#moodle53-beta)~~, [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
 - [TurnKey Linux 19.0](#turnkey-linux-190): ~~[moodle53-beta](#moodle53-beta-1)~~, ~~[moodle405up-beta](#moodle405up-beta-1)~~
 - [TurnKey Linux 18.1](#turnkey-linux-181): [gitea](#gitea-1), [mattermost](#mattermost), [gitlab](#gitlab-1)
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), [suitecrm](#suitecrm-1), [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
-- [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
+- [TurnKey Linux 18.0 RC1](#turnkey-linux-180-rc1): [joomla4](#joomla4), [wordpress](#wordpress-1), [foswiki](#foswiki), [bookstack](#bookstack), [dokuwiki](#dokuwiki), [mediawiki](#mediawiki), [omeka](#omeka), [mahara](#mahara), [ghost](#ghost), [gnusocial](#gnusocial), [canvas](#canvas), [moinmoin](#moinmoin), [redmine](#redmine)
 - [Memo](#memo)
 
 ## Build guide: ISO and LXC templates
@@ -35,7 +35,7 @@ tkl-build-clean -l                               # list the builds on disk (with
 
 ## TurnKey Linux 19.1.1
 
-Summary of 28 December 2026. All the images are unofficial pre-releases, not for production use.
+Summary of 29 December 2026. All the images are unofficial pre-releases, not for production use.
 
 | Appliance | Version | Container test | ISO test | Proposed to TurnKey |
 |---|---|---|---|---|
@@ -47,6 +47,7 @@ Summary of 28 December 2026. All the images are unofficial pre-releases, not for
 | [vtigercrm](#vtigercrm) | 8.4.0 | OK | OK | [#2156](https://github.com/turnkeylinux/tracker/issues/2156) |
 | [suitecrm](#suitecrm) | 8.10.4 | OK | OK | [PR #16](https://github.com/turnkeylinux-apps/suitecrm/pull/16) |
 | [openstamanager](#openstamanager) | 2.11.4 | OK | OK | [#2158](https://github.com/turnkeylinux/tracker/issues/2158) |
+| [wordpress](#wordpress) | 7.2 | to do | OK | - |
 | [gitlab](#gitlab) | 19.7.0 | OK | to do | after the ISO test |
 | [gitea](#gitea) | 28.5.0 | OK | to do | after the ISO test |
 | [plone](#plone) | 6.2.4 | OK | to do | after the ISO test |
@@ -130,6 +131,16 @@ Summary of 28 December 2026. All the images are unofficial pre-releases, not for
 - **Command:** `git clone --branch openstamanager-2.11.4 https://github.com/turnkeylinux-apps-test/turnkey-openstamanager.git`
 - **Notes:** New appliance: technical service and invoicing. OpenSTAManager asks for PHP 8.5, Debian 13 has PHP 8.4: the tests passed with 8.4.
 - **Date:** 26 Dec 2026
+
+### wordpress
+
+- **Status:** ISO installed on a VMware virtual machine: acceptance test, plugins and themes from the dashboard, and restart OK. Container not tested yet.
+- **Version:** WordPress 7.2
+- **Release:** [v19.1.2](https://github.com/turnkeylinux-apps-test/turnkey-wordpress/releases/tag/v19.1.2) (ISO and LXC template)
+- **Proposal:** -
+- **Command:** `git clone --branch wordpress-7.2 https://github.com/turnkeylinux-apps-test/turnkey-wordpress.git`
+- **Notes:** Update of the official TurnKey WordPress 19.1.1. Updates of plugins and themes work from the dashboard, security releases of the core are installed every night, `turnkey-wordpress-update` goes back if a step fails. Email needs an authenticated SMTP server: a message sent directly was refused by the receiving server. Not tested yet: publication on the Internet through a reverse proxy.
+- **Date:** 29 Dec 2026
 
 ### gitlab
 
