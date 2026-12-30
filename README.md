@@ -12,6 +12,7 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
 - [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [wordpress](#wordpress), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), ~~[moodle53-beta](#moodle53-beta)~~, [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
+- [Alpha projects](#alpha-projects): [mailserver](#mailserver), [pbx](#pbx)
 - [TurnKey Linux 19.0](#turnkey-linux-190): ~~[moodle53-beta](#moodle53-beta-1)~~, ~~[moodle405up-beta](#moodle405up-beta-1)~~
 - [TurnKey Linux 18.1](#turnkey-linux-181): ~~[gitea](#gitea-1)~~, [mattermost](#mattermost), ~~[gitlab](#gitlab-1)~~
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), ~~[suitecrm](#suitecrm-1)~~, [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
@@ -221,6 +222,33 @@ Summary of 29 December 2026. All the images are unofficial pre-releases, not for
 - **Command:** `tkl-build-lxc turnkey-moodle moodle405up-beta`
 - **Notes:** One script for each Moodle and PHP upgrade (`tkl-upgrade-1-moodle41` to `tkl-upgrade-6-php-debian`), plus `tkl-upgrade-check` to run between the steps. Each Moodle release goes into a new directory and the Apache virtual host is moved to it; the last step disables sury.org. Exact order, checks and rollback: [UPGRADE-ROADMAP.txt](https://github.com/turnkeylinux-apps-test/turnkey-moodle/blob/moodle405up-beta/overlay/root/UPGRADE-ROADMAP.txt).
 - **Date:** 24 Dec 2026
+
+## Alpha projects
+
+New appliances at an early stage, summary of 30 December 2026. They are unofficial pre-releases, to be tried on a test machine only: something may not work, and a later version may not update from this one.
+
+| Appliance | Version | Container test | ISO test |
+|---|---|---|---|
+| [mailserver](#mailserver) | Postfix, Dovecot, Rspamd, Roundcube | OK | to do |
+| [pbx](#pbx) | Asterisk® 22 LTS, FreePBX® 17 | OK | to do |
+
+### mailserver
+
+- **Status:** Container: first boot, acceptance test and restart OK. ISO not installed yet.
+- **Version:** Postfix, Dovecot, Rspamd, PostfixAdmin and Roundcube from Debian 13
+- **Release:** [v19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-mailserver/releases/tag/v19.1.1) (ISO and LXC template)
+- **Command:** `git clone --branch main https://github.com/turnkeylinux-apps-test/turnkey-mailserver.git`
+- **Notes:** New appliance: mail server with webmail and spam filter. Known fault: the rules of the Webmin firewall do not include the mail ports; the firewall is off by default, add the ports before turning it on. Not tested yet: mail exchanged with the Internet, a real external SMTP server, the antivirus.
+- **Date:** 30 Dec 2026
+
+### pbx
+
+- **Status:** Container: first boot, acceptance test, backup and restore, update with a way back, and restart OK. ISO not installed yet.
+- **Version:** Asterisk 22.12.0, open source modules of FreePBX 17
+- **Release:** [v19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-pbx/releases/tag/v19.1.1) (ISO and LXC template)
+- **Command:** `git clone --branch main https://github.com/turnkeylinux-apps-test/turnkey-pbx.git`
+- **Notes:** New appliance: telephone system for the local network, with extensions, voicemail, menus, queues and recordings. Sangoma supports FreePBX 17 on Debian 12 only, not on Debian 13. Not tested yet: real telephones, an outside line, calls from the Internet. FreePBX and Asterisk are registered trademarks of Sangoma, which does not provide, sponsor or endorse this appliance.
+- **Date:** 30 Dec 2026
 
 ## TurnKey Linux 19.0
 
