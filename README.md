@@ -12,7 +12,7 @@ I recently **vibe coded** a script that generates **LXC container templates** as
 
 - [Build guide: ISO and LXC templates](#build-guide-iso-and-lxc-templates)
 - [TurnKey Linux 19.1.1](#turnkey-linux-1911): [moodle](#moodle), [proxyserver](#proxyserver), [ejabberd](#ejabberd), [forgejo](#forgejo), [rustdesk](#rustdesk), [vtigercrm](#vtigercrm), [suitecrm](#suitecrm), [openstamanager](#openstamanager), [wordpress](#wordpress), [gitlab](#gitlab), [gitea](#gitea), [plone](#plone), ~~[moodle53-beta](#moodle53-beta)~~, [moodle45-beta](#moodle45-beta), [moodle41-beta](#moodle41-beta), [moodle405-beta](#moodle405-beta), [moodle405up-beta](#moodle405up-beta)
-- [Alpha projects](#alpha-projects): [mailserver](#mailserver), [pbx](#pbx)
+- [Alpha projects](#alpha-projects): [mailserver](#mailserver), [pbx](#pbx), [zuluru](#zuluru)
 - [TurnKey Linux 19.0](#turnkey-linux-190): ~~[moodle53-beta](#moodle53-beta-1)~~, ~~[moodle405up-beta](#moodle405up-beta-1)~~
 - [TurnKey Linux 18.1](#turnkey-linux-181): ~~[gitea](#gitea-1)~~, [mattermost](#mattermost), ~~[gitlab](#gitlab-1)~~
 - [TurnKey Linux 18.0](#turnkey-linux-180): [lamp](#lamp), [odoo](#odoo), [phpbb](#phpbb), ~~[suitecrm](#suitecrm-1)~~, [drupal10](#drupal10), [concrete-cms](#concrete-cms), [e107](#e107), [espocrm](#espocrm)
@@ -231,6 +231,7 @@ New appliances at an early stage, summary of 30 December 2026. They are unoffici
 |---|---|---|---|
 | [mailserver](#mailserver) | Postfix, Dovecot, Rspamd, Roundcube | OK | to do |
 | [pbx](#pbx) | Asterisk® 22 LTS, FreePBX® 17 | OK | to do |
+| [zuluru](#zuluru) | Zuluru 3.5 | OK | to do |
 
 ### mailserver
 
@@ -248,6 +249,15 @@ New appliances at an early stage, summary of 30 December 2026. They are unoffici
 - **Release:** [v19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-pbx/releases/tag/v19.1.1) (ISO and LXC template)
 - **Command:** `git clone --branch main https://github.com/turnkeylinux-apps-test/turnkey-pbx.git`
 - **Notes:** New appliance: telephone system for the local network, with extensions, voicemail, menus, queues and recordings. Sangoma supports FreePBX 17 on Debian 12 only, not on Debian 13. Not tested yet: real telephones, an outside line, calls from the Internet. FreePBX and Asterisk are registered trademarks of Sangoma, which does not provide, sponsor or endorse this appliance.
+- **Date:** 30 Dec 2026
+
+### zuluru
+
+- **Status:** Container: first boot, acceptance test with a whole basketball league, and restart OK. ISO not installed yet.
+- **Version:** Zuluru 3.5 (commit 0f3584b), CakePHP 4.6, PHP 8.3 from packages.sury.org
+- **Release:** [v19.1.1](https://github.com/turnkeylinux-apps-test/turnkey-zuluru/releases/tag/v19.1.1) (ISO and LXC template)
+- **Command:** `git clone --branch main https://github.com/turnkeylinux-apps-test/turnkey-zuluru.git`
+- **Notes:** New appliance: management of sports leagues, with teams, schedules, results and standings. Scores up to 299 instead of 99. No Italian translation, prices only in Canadian or United States dollars; two libraries keep known faults, medium and low. Not tested yet: online payments, mail delivered to the Internet.
 - **Date:** 30 Dec 2026
 
 ## TurnKey Linux 19.0
